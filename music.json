@@ -1,11 +1,109 @@
 {
   "note": "Google Flow Music tracks made by the account owner. Rotated one per video.",
   "tracks": [
-    {"title": "Trust & Clarity BGM 6", "url": "https://media.flowmusic.app/clips/c92cf64b-5235-4f9d-aae3-140cf8785c03.m4a"},
-    {"title": "Trust & Clarity BGM 5", "url": "https://media.flowmusic.app/clips/42ecc5e0-9de3-4556-bf2b-5e840b0950c1.m4a"},
-    {"title": "Trust & Clarity BGM 4", "url": "https://media.flowmusic.app/clips/a7a29569-d3c5-46a5-a254-699418d0d9e0.m4a"},
-    {"title": "Trust & Clarity BGM 3", "url": "https://media.flowmusic.app/clips/022479f1-800b-4b2e-b93c-d1780a885557.m4a"},
-    {"title": "Professional Trust Piano BGM 2", "url": "https://media.flowmusic.app/clips/ed5f9d08-7a34-4a8b-a8de-06926a543a3c.m4a"},
-    {"title": "Professional Trust Piano BGM 1", "url": "https://media.flowmusic.app/clips/4460a1b0-0a9f-4799-90d5-204ea588f2f6.m4a"}
+    {
+      "title": "Jisu BGM 01 (acoustic guitar + piano)",
+      "url": "https://media.flowmusic.app/clips/272f4001-e18b-4c9f-822d-8d3d6bc33a70.m4a"
+    },
+    {
+      "title": "Jisu BGM 02 (lo-fi warm keys)",
+      "url": "https://media.flowmusic.app/clips/c7cd0fe9-4eb6-4082-924d-d83bb65e59aa.m4a"
+    },
+    {
+      "title": "Jisu BGM 03 (pizzicato strings)",
+      "url": "https://media.flowmusic.app/clips/2c2b5753-5b5c-4bb2-8e14-f899a0d62967.m4a"
+    },
+    {
+      "title": "Jisu BGM 04 (marimba + pads)",
+      "url": "https://media.flowmusic.app/clips/d94d24d9-ff9e-4acd-8efa-672a486b6b82.m4a"
+    },
+    {
+      "title": "Jisu BGM 05 (felt piano + cello)",
+      "url": "https://media.flowmusic.app/clips/618e09f8-a53b-4891-b2c7-a68588841e9b.m4a"
+    },
+    {
+      "title": "Jisu BGM 06 (ukulele + glockenspiel)",
+      "url": "https://media.flowmusic.app/clips/41f6e79d-16e9-47c2-ae39-d548284c5280.m4a"
+    },
+    {
+      "title": "Jisu BGM 07 (electric piano jazz)",
+      "url": "https://media.flowmusic.app/clips/bcb76067-02da-4238-a983-1c8167b23f1c.m4a"
+    },
+    {
+      "title": "Jisu BGM 08 (harp + flute)",
+      "url": "https://media.flowmusic.app/clips/ec9e849a-3fe0-4634-a4a9-9ca81cff16bc.m4a"
+    },
+    {
+      "title": "Jisu BGM 09 (cinematic piano + strings)",
+      "url": "https://media.flowmusic.app/clips/12f8944c-f60c-4428-aae7-9dcdd59564e7.m4a"
+    },
+    {
+      "title": "Jisu BGM 10 (acoustic folk)",
+      "url": "https://media.flowmusic.app/clips/0b2991d8-014c-49ce-aacd-fe72e71a1310.m4a"
+    },
+    {
+      "title": "Jisu BGM 11 (ambient synth)",
+      "url": "https://media.flowmusic.app/clips/f75c5fec-f287-4975-9916-068bb6c3a538.m4a"
+    },
+    {
+      "title": "Jisu BGM 12 (classical guitar)",
+      "url": "https://media.flowmusic.app/clips/1aebbd6d-8c15-486a-8bb5-cbc043716fde.m4a"
+    },
+    {
+      "title": "Jisu BGM 13 (music box + celesta)",
+      "url": "https://media.flowmusic.app/clips/02164bc2-1f33-4f9d-897d-4e1a5aca3215.m4a"
+    },
+    {
+      "title": "Jisu BGM 14 (Rhodes groove)",
+      "url": "https://media.flowmusic.app/clips/676f0ba3-dada-48a8-95a5-0983990a5cb4.m4a"
+    },
+    {
+      "title": "Jisu BGM 15 (piano + gayageum)",
+      "url": "https://media.flowmusic.app/clips/2805d727-ca05-4a6e-a91a-5085f18b658a.m4a"
+    },
+    {
+      "title": "Jisu BGM 16 (light orchestral)",
+      "url": "https://media.flowmusic.app/clips/88757a34-120f-4ff8-b57e-76c77f6a7006.m4a"
+    },
+    {
+      "title": "Jisu BGM 17 (piano + vibraphone)",
+      "url": "https://media.flowmusic.app/clips/62542751-4cb4-421a-af4c-abbfbcd18da5.m4a"
+    },
+    {
+      "title": "Jisu BGM 18 (bossa nova guitar)",
+      "url": "https://media.flowmusic.app/clips/503acd8b-8965-4ea0-a49d-1a5e20932432.m4a"
+    },
+    {
+      "title": "Jisu BGM 19 (string quartet)",
+      "url": "https://media.flowmusic.app/clips/f41821fc-52b2-4811-b76a-00c2b33687ac.m4a"
+    },
+    {
+      "title": "Jisu BGM 20 (ambient piano + rain)",
+      "url": "https://media.flowmusic.app/clips/d5c7930e-cb9b-414a-b462-1a4710d283b9.m4a"
+    },
+    {
+      "title": "Trust & Clarity BGM 6",
+      "url": "https://media.flowmusic.app/clips/c92cf64b-5235-4f9d-aae3-140cf8785c03.m4a"
+    },
+    {
+      "title": "Trust & Clarity BGM 5",
+      "url": "https://media.flowmusic.app/clips/42ecc5e0-9de3-4556-bf2b-5e840b0950c1.m4a"
+    },
+    {
+      "title": "Trust & Clarity BGM 4",
+      "url": "https://media.flowmusic.app/clips/a7a29569-d3c5-46a5-a254-699418d0d9e0.m4a"
+    },
+    {
+      "title": "Trust & Clarity BGM 3",
+      "url": "https://media.flowmusic.app/clips/022479f1-800b-4b2e-b93c-d1780a885557.m4a"
+    },
+    {
+      "title": "Professional Trust Piano BGM 2",
+      "url": "https://media.flowmusic.app/clips/ed5f9d08-7a34-4a8b-a8de-06926a543a3c.m4a"
+    },
+    {
+      "title": "Professional Trust Piano BGM 1",
+      "url": "https://media.flowmusic.app/clips/4460a1b0-0a9f-4799-90d5-204ea588f2f6.m4a"
+    }
   ]
 }

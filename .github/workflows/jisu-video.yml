@@ -39,6 +39,8 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: melotts-kr-v1
+      - name: Check music tracks
+        run: python check_music.py
       - name: Render webtoon with narration
         run: python render.py
       - name: Save video and preview frames
