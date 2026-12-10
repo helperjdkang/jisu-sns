@@ -1,0 +1,78 @@
+{
+  "batch_id": "20261102-restaurant-prenotice-v1",
+  "title": "영업정지 사전통지서, 내일부터 문 닫아야 하나요?",
+  "detail_url": "https://www.helperjd.com/행정처분-의견제출서-작성법｜영업정지·과태료-처/",
+  "detail_title": "행정처분 의견제출서 작성법｜영업정지·과태료 처분 전 대응하는 방법",
+  "story": [
+    {
+      "heading": "점심 장사 뒤 도착한 통지서",
+      "title": "내일부터…\n문을 닫아야 하나요?",
+      "narration": "점심 장사를 마친 지연 씨. 영업정지 사전통지서를 받고 손이 멈췄습니다."
+    },
+    {
+      "heading": "문서의 종류부터 확인",
+      "title": "사전통지인가요?\n최종 처분인가요?",
+      "narration": "내일부터 문을 닫아야 할까요? 먼저 사전통지인지, 최종 처분인지 구분해야 합니다."
+    },
+    {
+      "heading": "기한을 먼저 표시하세요",
+      "title": "위반 내용·근거\n의견 제출 기한",
+      "narration": "통지서에 적힌 위반 내용과 근거, 의견 제출 기한부터 표시했습니다."
+    },
+    {
+      "heading": "주장과 자료를 함께",
+      "title": "당시 상황과\n자료를 날짜순으로",
+      "narration": "당시 상황을 날짜순으로 적고, 사진과 점검 기록 같은 자료를 모았습니다."
+    },
+    {
+      "heading": "상담에서 함께 살펴볼 내용",
+      "title": "반성만 쓰기보다\n사실과 자료를 함께",
+      "narration": "반성만 적기보다 사실과 자료를 함께 정리합니다. 감경 여부는 사안마다 다릅니다."
+    },
+    {
+      "heading": "지수행정사사무소",
+      "title": "통지서를 준비해\n상담받아 보세요",
+      "narration": "혼자 결론 내리지 마세요. 통지서를 준비해 지수행정사사무소에 상담받아 보세요."
+    }
+  ],
+  "note": "공개 콘텐츠 원고. 비공개 예약 진행표와 Metricool 현재 목록을 조회해 중복을 방지할 것.",
+  "publications": [
+    {
+      "network": "facebook",
+      "url": "https://facebook.com/122228904584550532/posts/122228884064550532",
+      "content": "afternoon-image"
+    },
+    {
+      "network": "instagram",
+      "url": "https://www.instagram.com/p/DfOqwhCFVMn/",
+      "content": "afternoon-image"
+    },
+    {
+      "network": "threads",
+      "url": "https://www.threads.com/@helperjd611/post/DfOquhZiDVH",
+      "content": "afternoon-image"
+    },
+    {
+      "network": "facebook",
+      "url": "https://facebook.com/reel/2201882981213155",
+      "content": "morning-video"
+    },
+    {
+      "network": "instagram",
+      "url": "https://www.instagram.com/reel/DfNtA4ej6iU/",
+      "content": "morning-video"
+    },
+    {
+      "network": "threads",
+      "url": "https://www.threads.com/@helperjd611/post/DfNs8ZfDvgP",
+      "content": "morning-video"
+    },
+    {
+      "network": "youtube",
+      "url": "https://www.youtube.com/shorts/TgdZTAn1sIA",
+      "content": "morning-video"
+    }
+  ],
+  "threads_link_replies_published": true,
+  "other_first_comments_visibility": "미확인"
+}
