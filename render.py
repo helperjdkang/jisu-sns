@@ -34,19 +34,31 @@ def font(size):
             return ImageFont.truetype(str(path), size)
     raise SystemExit('Korean font not found. Install fonts-noto-cjk.')
 
-def card(i, heading, title, narration):
+def scene_image(i):
+    """One panel per scene: assets/panels/p{i}.jpg, or a cell of the legacy atlas."""
+    panel = Path(CONTENT.get('panels_dir', 'assets/panels')) / f'p{i}.jpg'
+    if panel.is_file():
+        return Image.open(panel).convert('RGB')
     atlas = Image.open(io.BytesIO(base64.b64decode(Path(CONTENT['atlas']).read_text()))).convert('RGB')
     cols, rows = CONTENT['columns'], CONTENT['rows']
     w, h = atlas.size
     x, y = i % cols, i // cols
-    im = ImageOps.fit(atlas.crop((x*w//cols, y*h//rows, (x+1)*w//cols, (y+1)*h//rows)), (1080,1920), method=Image.Resampling.LANCZOS)
+    return atlas.crop((x*w//cols, y*h//rows, (x+1)*w//cols, (y+1)*h//rows))
+
+def card(i, heading, title, narration):
+    from PIL import ImageFilter, ImageEnhance
+    src = scene_image(i)
+    # blurred fill behind, sharp full-width panel on top so nothing is cropped sideways
+    im = ImageEnhance.Brightness(ImageOps.fit(src, (1080,1920)).filter(ImageFilter.GaussianBlur(30))).enhance(.55)
+    ph = round(1080 * src.height / src.width)
+    im.paste(src.resize((1080, ph), Image.Resampling.LANCZOS), (0, 230))
     overlay = Image.new('RGBA', im.size, (0,0,0,0))
     d = ImageDraw.Draw(overlay)
     d.rectangle((0,0,1080,230), fill=(12,25,40,210))
     d.text((65,68), heading, font=font(48), fill='white')
     d.text((65,145), '이해를 돕기 위한 가상 사례', font=font(28), fill='#ead8b6')
-    d.rounded_rectangle((60,1030,970,1280), radius=30, fill=(255,255,255,235))
-    d.multiline_text((95,1070), title, font=font(58), fill='#10263d', spacing=20)
+    d.rounded_rectangle((50,1150,1030,1345), radius=30, fill=(255,255,255,238))
+    d.multiline_text((540,1247), title, font=font(54), fill='#10263d', spacing=16, anchor='mm', align='center')
     d.rectangle((0,1370,1080,1920), fill=(12,25,40,225))
     words = narration.split()
     lines, line = [], ''
