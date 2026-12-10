@@ -1,4 +1,4 @@
-"""Generate a captioned Korean sample with Azure narration and original procedural BGM."""
+"""Generate a captioned Korean webtoon video with MeloTTS narration (no API key)."""
 import argparse
 import json
 import math
@@ -69,25 +69,18 @@ def card(i, heading, title, narration):
     Image.alpha_composite(im.convert('RGBA'), overlay).convert('RGB').save(OUT/f'card-{i}.png')
 
 
+_MELO = None
+
 def speak(i, text):
-    key = os.environ.get('AZURE_SPEECH_KEY', '').strip()
-    region = os.environ.get('AZURE_SPEECH_REGION', '').strip()
-    if not key or not region:
-        raise SystemExit('Missing AZURE_SPEECH_KEY or AZURE_SPEECH_REGION repository secret.')
-    if not re.fullmatch('[a-z0-9-]+', region):
-        raise SystemExit('AZURE_SPEECH_REGION must be a region code such as koreacentral.')
-    ssml = '<speak version="1.0" xml:lang="ko-KR"><voice name="ko-KR-SunHiNeural"><prosody rate="+15%">' + escape(text) + '</prosody></voice></speak>'
-    req = urllib.request.Request(f'https://{region}.tts.speech.microsoft.com/cognitiveservices/v1', data=ssml.encode(), headers={'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'application/ssml+xml', 'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3', 'User-Agent': 'jisu-sns-renderer'})
-    try:
-        with urllib.request.urlopen(req, timeout=60) as response:
-            data = response.read()
-    except urllib.error.HTTPError as e:
-        # Do not print request headers, response bodies or secrets.
-        raise SystemExit(f'Azure Speech returned HTTP {e.code}. Check region, key and free-tier quota.') from None
-    if len(data) < 100:
-        raise SystemExit('Azure returned an empty audio file.')
-    path = OUT / f'voice-{i}.mp3'
-    path.write_bytes(data)
+    """Korean narration with MeloTTS (open source, runs locally, no API key)."""
+    global _MELO
+    if _MELO is None:
+        from melo.api import TTS
+        _MELO = TTS(language='KR', device='cpu')
+    path = OUT / f'voice-{i}.wav'
+    _MELO.tts_to_file(text, _MELO.hps.data.spk2id['KR'], str(path), speed=float(os.environ.get('TTS_SPEED', '1.1')), quiet=True)
+    if not path.is_file() or path.stat().st_size < 1000:
+        raise SystemExit('MeloTTS produced no audio.')
     return path
 
 def music(seconds):
@@ -109,7 +102,7 @@ def music(seconds):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--visual-only', action='store_true', help='Local rendering check; no Azure calls')
+    p.add_argument('--visual-only', action='store_true', help='Local rendering check; no narration')
     args = p.parse_args()
     OUT.mkdir(exist_ok=True)
     lengths = []
@@ -126,7 +119,7 @@ def main():
     run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(OUT / 'concat.txt'), '-c', 'copy', str(OUT / 'joined.mp4')])
     # User music is mixed privately after download; do not publish original audio assets.
     run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', str(OUT / 'joined.mp4'), '-map', '0:v', '-map', '0:a', '-c', 'copy', '-movflags', '+faststart', str(OUT / 'jisu-sample.mp4')])
-    (OUT / 'manifest.json').write_text(json.dumps({'sample_only': False, 'batch_id': CONTENT['batch_id'], 'detail_url': CONTENT['detail_url'], 'voice': 'ko-KR-SunHiNeural', 'has_azure_narration': not args.visual_only, 'bgm': 'pending private user music mix; do not publish before mixing', 'seconds': duration(OUT / 'jisu-sample.mp4'), 'cards': CARDS}, ensure_ascii=False, indent=2))
+    (OUT / 'manifest.json').write_text(json.dumps({'sample_only': False, 'batch_id': CONTENT['batch_id'], 'detail_url': CONTENT['detail_url'], 'voice': 'MeloTTS-KR', 'has_narration': not args.visual_only, 'bgm': 'pending private user music mix; do not publish before mixing', 'seconds': duration(OUT / 'jisu-sample.mp4'), 'cards': CARDS}, ensure_ascii=False, indent=2))
     print('Rendered jisu-sample.mp4; no social post was created.')
 
 if __name__ == '__main__':
