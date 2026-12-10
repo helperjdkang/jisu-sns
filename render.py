@@ -95,22 +95,31 @@ def speak(i, text):
         raise SystemExit('MeloTTS produced no audio.')
     return path
 
-def music(seconds):
-    # Original synthesized pad: no third-party music, samples or melodies.
-    sr = 24000
-    chords = [(130.81, 164.81, 196.0), (110.0, 130.81, 164.81), (87.31, 110.0, 130.81), (98.0, 123.47, 146.83)]
-    with wave.open(str(OUT / 'bgm.wav'), 'wb') as w:
-        w.setparams((1, 2, sr, 0, 'NONE', 'not compressed'))
-        for start in range(0, math.ceil(seconds * sr), sr):
-            samples = bytearray()
-            for j in range(min(sr, math.ceil(seconds * sr) - start)):
-                t = (start + j) / sr
-                local = t % 6
-                envelope = min(local / .7, 1, (6 - local) / .8)
-                fade = max(0, min(t / 1.2, 1, (seconds - t) / 1.5))
-                value = sum(math.sin(2 * math.pi * hz * t) + .15 * math.sin(4 * math.pi * hz * t) for hz in chords[int(t / 6) % 4]) / 3
-                samples.extend(struct.pack('<h', int(4800 * envelope * fade * value)))
-            w.writeframes(samples)
+def pick_track():
+    """Rotate through music.json, one track per video (MUSIC_INDEX overrides)."""
+    import datetime
+    tracks = json.loads(Path('music.json').read_text())['tracks']
+    idx = os.environ.get('MUSIC_INDEX')
+    idx = int(idx) if idx not in (None, '') else datetime.date.today().toordinal()
+    t = tracks[idx % len(tracks)]
+    path = OUT / 'bgm.m4a'
+    req = urllib.request.Request(t['url'], headers={'User-Agent': 'Mozilla/5.0'})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        path.write_bytes(r.read())
+    if path.stat().st_size < 10000:
+        raise SystemExit('Background music download failed.')
+    return path, t['title']
+
+def mix_music(video, bgm, out, seconds):
+    """Music under the narration: quiet bed, ducked further while the voice speaks, faded in/out."""
+    fade_out = max(seconds - 2.5, 0)
+    graph = ('[0:a]aresample=44100,aformat=channel_layouts=stereo,asplit=2[v1][v2];'
+             f'[1:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.32,afade=t=in:d=1.5,afade=t=out:st={fade_out}:d=2.5[m];'
+             '[m][v1]sidechaincompress=threshold=0.02:ratio=6:attack=30:release=500[md];'
+             '[v2][md]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]')
+    run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', str(video), '-i', str(bgm),
+         '-filter_complex', graph, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k',
+         '-t', f'{seconds:.2f}', '-movflags', '+faststart', str(out)])
 
 def main():
     p = argparse.ArgumentParser()
@@ -129,9 +138,10 @@ def main():
         run(cmd)
     (OUT / 'concat.txt').write_text(''.join(f"file 'segment-{i}.mp4'\n" for i in range(len(CARDS))))
     run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(OUT / 'concat.txt'), '-c', 'copy', str(OUT / 'joined.mp4')])
-    # User music is mixed privately after download; do not publish original audio assets.
-    run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', str(OUT / 'joined.mp4'), '-map', '0:v', '-map', '0:a', '-c', 'copy', '-movflags', '+faststart', str(OUT / 'jisu-sample.mp4')])
-    (OUT / 'manifest.json').write_text(json.dumps({'sample_only': False, 'batch_id': CONTENT['batch_id'], 'detail_url': CONTENT['detail_url'], 'voice': 'MeloTTS-KR', 'has_narration': not args.visual_only, 'bgm': 'pending private user music mix; do not publish before mixing', 'seconds': duration(OUT / 'jisu-sample.mp4'), 'cards': CARDS}, ensure_ascii=False, indent=2))
+    seconds_total = duration(OUT / 'joined.mp4')
+    bgm, bgm_title = pick_track()
+    mix_music(OUT / 'joined.mp4', bgm, OUT / 'jisu-sample.mp4', seconds_total)
+    (OUT / 'manifest.json').write_text(json.dumps({'sample_only': False, 'batch_id': CONTENT['batch_id'], 'detail_url': CONTENT['detail_url'], 'voice': 'MeloTTS-KR', 'has_narration': not args.visual_only, 'bgm': bgm_title, 'seconds': duration(OUT / 'jisu-sample.mp4'), 'cards': CARDS}, ensure_ascii=False, indent=2))
     print('Rendered jisu-sample.mp4; no social post was created.')
 
 if __name__ == '__main__':

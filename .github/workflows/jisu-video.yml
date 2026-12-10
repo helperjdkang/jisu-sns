@@ -7,6 +7,7 @@ on:
       - 'render.py'
       - 'content/**'
       - 'assets/**'
+      - 'music.json'
 permissions:
   contents: read
 concurrency:
