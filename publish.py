@@ -129,23 +129,41 @@ def post_instagram(tok):
     return {'id': mid, 'url': link}
 
 
-def temp_public_url(path):
-    """Threads only fetches from a plain public URL (not Meta CDN links).
-    Upload to litterbox.catbox.moe, a free temporary host; the file is deleted after 24h."""
-    boundary = '----jisu' + str(int(time.time()))
-    parts = []
-    for k, v in (('reqtype', 'fileupload'), ('time', '24h')):
-        parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
-    parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="fileToUpload"; filename="jisu.mp4"\r\n'
+def _multipart(fields, file_field, path):
+    boundary = '----jisu' + str(int(time.time() * 1000))
+    parts = [f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k, v in fields]
+    parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{file_field}"; filename="jisu.mp4"\r\n'
                  f'Content-Type: video/mp4\r\n\r\n'.encode() + path.read_bytes() + b'\r\n')
     parts.append(f'--{boundary}--\r\n'.encode())
-    req = urllib.request.Request('https://litterbox.catbox.moe/resources/internals/api.php', data=b''.join(parts),
-                                 headers={'Content-Type': f'multipart/form-data; boundary={boundary}', 'User-Agent': 'jisu-sns'})
-    with urllib.request.urlopen(req, timeout=300) as r:
-        url = r.read().decode().strip()
-    if not url.startswith('https://'):
-        raise ApiError(f'temporary upload failed: {url[:200]}')
-    return url
+    return b''.join(parts), f'multipart/form-data; boundary={boundary}'
+
+
+def temp_public_url(path):
+    """Threads only fetches from a plain public URL (not Meta CDN links).
+    Try free temporary hosts in order; files there expire on their own."""
+    ua = 'Mozilla/5.0 (X11; Linux x86_64) jisu-sns'
+    hosts = [
+        ('litterbox', 'https://litterbox.catbox.moe/resources/internals/api.php', [('reqtype', 'fileupload'), ('time', '24h')], 'fileToUpload'),
+        ('tmpfiles', 'https://tmpfiles.org/api/v1/upload', [], 'file'),
+        ('litterbox', 'https://litterbox.catbox.moe/resources/internals/api.php', [('reqtype', 'fileupload'), ('time', '24h')], 'fileToUpload'),
+    ]
+    errors = []
+    for name, url, fields, ff in hosts:
+        try:
+            body, ctype = _multipart(fields, ff, path)
+            req = urllib.request.Request(url, data=body, headers={'Content-Type': ctype, 'User-Agent': ua})
+            with urllib.request.urlopen(req, timeout=300) as r:
+                out = r.read().decode().strip()
+            if name == 'tmpfiles':
+                out = json.loads(out)['data']['url'].replace('http://', 'https://').replace('tmpfiles.org/', 'tmpfiles.org/dl/', 1)
+            if out.startswith('https://'):
+                print(f'temporary video URL via {name}')
+                return out
+            errors.append(f'{name}: {out[:120]}')
+        except Exception as e:
+            errors.append(f'{name}: {e}')
+        time.sleep(5)
+    raise ApiError('temporary upload failed: ' + ' | '.join(errors))
 
 
 def post_threads(video_url):
