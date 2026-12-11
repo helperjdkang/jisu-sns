@@ -1,6 +1,11 @@
 name: Jisu webtoon video
 on:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish to Facebook, Instagram and Threads'
+        type: boolean
+        default: false
   push:
     paths:
       - '.github/workflows/jisu-video.yml'
@@ -43,7 +48,19 @@ jobs:
         run: python check_music.py
       - name: Render webtoon with narration
         run: python render.py
+      - name: Check accounts (posts nothing)
+        run: python publish.py --dry-run
+        env:
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+      - name: Publish
+        if: ${{ inputs.publish }}
+        run: python publish.py
+        env:
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
       - name: Save video and preview frames
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: jisu-webtoon-${{ github.run_id }}
@@ -51,5 +68,6 @@ jobs:
             output/jisu-sample.mp4
             output/card-*.png
             output/manifest.json
+            output/publish-report.json
           retention-days: 7
-          if-no-files-found: error
+          if-no-files-found: warn
