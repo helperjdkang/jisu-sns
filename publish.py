@@ -129,6 +129,25 @@ def post_instagram(tok):
     return {'id': mid, 'url': link}
 
 
+def temp_public_url(path):
+    """Threads only fetches from a plain public URL (not Meta CDN links).
+    Upload to litterbox.catbox.moe, a free temporary host; the file is deleted after 24h."""
+    boundary = '----jisu' + str(int(time.time()))
+    parts = []
+    for k, v in (('reqtype', 'fileupload'), ('time', '24h')):
+        parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+    parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="fileToUpload"; filename="jisu.mp4"\r\n'
+                 f'Content-Type: video/mp4\r\n\r\n'.encode() + path.read_bytes() + b'\r\n')
+    parts.append(f'--{boundary}--\r\n'.encode())
+    req = urllib.request.Request('https://litterbox.catbox.moe/resources/internals/api.php', data=b''.join(parts),
+                                 headers={'Content-Type': f'multipart/form-data; boundary={boundary}', 'User-Agent': 'jisu-sns'})
+    with urllib.request.urlopen(req, timeout=300) as r:
+        url = r.read().decode().strip()
+    if not url.startswith('https://'):
+        raise ApiError(f'temporary upload failed: {url[:200]}')
+    return url
+
+
 def post_threads(video_url):
     tok = os.environ['THREADS_TOKEN']
     uid = call('GET', f'{THREADS}/me', {'fields': 'id', 'access_token': tok})['id']
@@ -174,28 +193,19 @@ def main():
         sys.exit(f'{VIDEO} not found')
     only = (os.environ.get('PUBLISH_ONLY') or a.only).split(',')
     tok = page_token()
-    fb_source = None
     for name, fn in (('facebook', lambda: post_facebook(tok)), ('instagram', lambda: post_instagram(tok))):
         if name not in only:
             continue
         try:
             REPORT['results'][name] = r = fn()
-            if name == 'facebook':
-                fb_source = r.pop('source', None)
+            r.pop('source', None)
             print(f'OK  {name}: {r.get("url")}')
         except Exception as e:
             REPORT['results'][name] = {'error': str(e)}
             print(f'FAIL {name}: {e}')
     if 'threads' in only:
         try:
-            ig_id = (REPORT['results'].get('instagram') or {}).get('id') or os.environ.get('IG_MEDIA_ID')
-            if ig_id == 'latest':
-                ig_id = call('GET', f'{GRAPH}/{IG_ID}/media', {'fields': 'id', 'limit': 1, 'access_token': tok})['data'][0]['id']
-            if ig_id:
-                fb_source = call('GET', f'{GRAPH}/{ig_id}', {'fields': 'media_url', 'access_token': tok}).get('media_url')
-            if not fb_source:
-                raise ApiError('no public video URL (Facebook upload did not finish)')
-            REPORT['results']['threads'] = r = post_threads(fb_source)
+            REPORT['results']['threads'] = r = post_threads(temp_public_url(VIDEO))
             print(f'OK  threads: {r.get("url")}')
         except Exception as e:
             REPORT['results']['threads'] = {'error': str(e)}
