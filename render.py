@@ -113,12 +113,12 @@ def pick_track():
 def mix_music(video, bgm, out, seconds):
     """Music under the narration: quiet bed, ducked further while the voice speaks, faded in/out."""
     fade_out = max(seconds - 2.5, 0)
-    graph = ('[0:a]aresample=44100,aformat=channel_layouts=stereo,asplit=2[v1][v2];'
-             f'[1:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.32,afade=t=in:d=1.5,afade=t=out:st={fade_out}:d=2.5[m];'
+    graph = ('[0:a]aresample=48000,aformat=channel_layouts=stereo,asplit=2[v1][v2];'
+             f'[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.32,afade=t=in:d=1.5,afade=t=out:st={fade_out}:d=2.5[m];'
              '[m][v1]sidechaincompress=threshold=0.02:ratio=6:attack=30:release=500[md];'
              '[v2][md]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]')
     run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', str(video), '-i', str(bgm),
-         '-filter_complex', graph, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k',
+         '-filter_complex', graph, '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-profile:v', 'high', '-level', '4.1', '-pix_fmt', 'yuv420p', '-r', '30', '-g', '60', '-c:a', 'aac', '-b:a', '128k', '-ar', '48000',
          '-t', f'{seconds:.2f}', '-movflags', '+faststart', str(out)])
 
 def main():
