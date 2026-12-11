@@ -187,6 +187,8 @@ def main():
     if 'threads' in only:
         try:
             ig_id = (REPORT['results'].get('instagram') or {}).get('id') or os.environ.get('IG_MEDIA_ID')
+            if ig_id == 'latest':
+                ig_id = call('GET', f'{GRAPH}/{IG_ID}/media', {'fields': 'id', 'limit': 1, 'access_token': tok})['data'][0]['id']
             if not fb_source and ig_id:
                 fb_source = call('GET', f'{GRAPH}/{ig_id}', {'fields': 'media_url', 'access_token': tok}).get('media_url')
             if not fb_source:
