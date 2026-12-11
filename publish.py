@@ -137,8 +137,10 @@ def post_threads(video_url):
                'text': text, 'access_token': tok})['id']
 
     def ready():
-        s = call('GET', f'{THREADS}/{cid}', {'fields': 'status', 'access_token': tok}).get('status')
-        return {'FINISHED': 'done', 'ERROR': 'error', 'EXPIRED': 'error'}.get(s, 'wait')
+        r = call('GET', f'{THREADS}/{cid}', {'fields': 'status,error_message', 'access_token': tok})
+        if r.get('status') in ('ERROR', 'EXPIRED'):
+            raise ApiError(f"Threads video: {r.get('error_message')}")
+        return 'done' if r.get('status') == 'FINISHED' else 'wait'
     wait_until(ready, 'Threads video', delay=10)
     pid = call('POST', f'{THREADS}/{uid}/threads_publish', {'creation_id': cid, 'access_token': tok})['id']
     rid = call('POST', f'{THREADS}/{uid}/threads', {'media_type': 'TEXT', 'text': link_comment(),
@@ -189,7 +191,7 @@ def main():
             ig_id = (REPORT['results'].get('instagram') or {}).get('id') or os.environ.get('IG_MEDIA_ID')
             if ig_id == 'latest':
                 ig_id = call('GET', f'{GRAPH}/{IG_ID}/media', {'fields': 'id', 'limit': 1, 'access_token': tok})['data'][0]['id']
-            if not fb_source and ig_id:
+            if ig_id:
                 fb_source = call('GET', f'{GRAPH}/{ig_id}', {'fields': 'media_url', 'access_token': tok}).get('media_url')
             if not fb_source:
                 raise ApiError('no public video URL (Facebook upload did not finish)')
