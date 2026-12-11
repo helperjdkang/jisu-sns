@@ -6,6 +6,12 @@ on:
         description: 'Publish to Facebook, Instagram and Threads'
         type: boolean
         default: false
+      only:
+        description: 'Channels to publish (comma separated)'
+        default: 'facebook,instagram,threads'
+      ig_media_id:
+        description: 'Existing Instagram media id (video source for Threads retries)'
+        default: ''
   push:
     paths:
       - '.github/workflows/jisu-video.yml'
@@ -57,6 +63,8 @@ jobs:
         if: ${{ inputs.publish }}
         run: python publish.py
         env:
+          PUBLISH_ONLY: ${{ inputs.only }}
+          IG_MEDIA_ID: ${{ inputs.ig_media_id }}
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
       - name: Save video and preview frames

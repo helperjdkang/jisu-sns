@@ -87,12 +87,18 @@ def wait_until(check, what, tries=40, delay=15):
 
 def post_facebook(tok):
     size = VIDEO.stat().st_size
-    start = call('POST', f'{GRAPH}/{PAGE_ID}/video_reels', {'upload_phase': 'start', 'access_token': tok})
-    vid = start['video_id']
-    call('POST', f'https://rupload.facebook.com/video-upload/v21.0/{vid}', data=VIDEO.read_bytes(),
-         headers={'Authorization': f'OAuth {tok}', 'offset': '0', 'file_size': str(size)}, timeout=600)
-    call('POST', f'{GRAPH}/{PAGE_ID}/video_reels', {'upload_phase': 'finish', 'video_id': vid,
-         'video_state': 'PUBLISHED', 'description': caption(), 'access_token': tok})
+    step = 'start'
+    try:
+        start = call('POST', f'{GRAPH}/{PAGE_ID}/video_reels', {'upload_phase': 'start', 'access_token': tok})
+        vid = start['video_id']
+        step = 'upload'
+        call('POST', start.get('upload_url') or f'https://rupload.facebook.com/video-upload/v21.0/{vid}', data=VIDEO.read_bytes(),
+             headers={'Authorization': f'OAuth {tok}', 'offset': '0', 'file_size': str(size)}, timeout=600)
+        step = 'finish'
+        call('POST', f'{GRAPH}/{PAGE_ID}/video_reels', {'upload_phase': 'finish', 'video_id': vid,
+             'video_state': 'PUBLISHED', 'description': caption(), 'access_token': tok})
+    except ApiError as e:
+        raise ApiError(f'reels {step}: {e}') from None
 
     def ready():
         st = call('GET', f'{GRAPH}/{vid}', {'fields': 'status', 'access_token': tok}).get('status', {})
@@ -164,7 +170,7 @@ def main():
         return dry_run()
     if not VIDEO.exists():
         sys.exit(f'{VIDEO} not found')
-    only = a.only.split(',')
+    only = (os.environ.get('PUBLISH_ONLY') or a.only).split(',')
     tok = page_token()
     fb_source = None
     for name, fn in (('facebook', lambda: post_facebook(tok)), ('instagram', lambda: post_instagram(tok))):
@@ -180,6 +186,9 @@ def main():
             print(f'FAIL {name}: {e}')
     if 'threads' in only:
         try:
+            ig_id = (REPORT['results'].get('instagram') or {}).get('id') or os.environ.get('IG_MEDIA_ID')
+            if not fb_source and ig_id:
+                fb_source = call('GET', f'{GRAPH}/{ig_id}', {'fields': 'media_url', 'access_token': tok}).get('media_url')
             if not fb_source:
                 raise ApiError('no public video URL (Facebook upload did not finish)')
             REPORT['results']['threads'] = r = post_threads(fb_source)
