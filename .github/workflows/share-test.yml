@@ -7,4 +7,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install pillow && python3 fetch_image.py https://share.gemini.google/tgkr1Lczy2pz
+      - run: python3 share_probe.py https://share.gemini.google/tgkr1Lczy2pz
