@@ -113,11 +113,16 @@ def post_facebook(tok):
 
 def post_instagram(tok):
     size = VIDEO.stat().st_size
-    c = call('POST', f'{GRAPH}/{IG_ID}/media', {'media_type': 'REELS', 'upload_type': 'resumable',
-             'caption': caption(), 'share_to_feed': 'true', 'access_token': tok})
-    cid = c['id']
-    call('POST', c.get('uri') or f'https://rupload.facebook.com/ig-api-upload/v21.0/{cid}', data=VIDEO.read_bytes(),
-         headers={'Authorization': f'OAuth {tok}', 'offset': '0', 'file_size': str(size)}, timeout=600)
+    url = os.environ.get('PUBLIC_VIDEO_URL', '').strip()
+    if url:
+        cid = call('POST', f'{GRAPH}/{IG_ID}/media', {'media_type': 'REELS', 'video_url': url,
+                   'caption': caption(), 'share_to_feed': 'true', 'access_token': tok})['id']
+    else:
+        c = call('POST', f'{GRAPH}/{IG_ID}/media', {'media_type': 'REELS', 'upload_type': 'resumable',
+                 'caption': caption(), 'share_to_feed': 'true', 'access_token': tok})
+        cid = c['id']
+        call('POST', c.get('uri') or f'https://rupload.facebook.com/ig-api-upload/v21.0/{cid}', data=VIDEO.read_bytes(),
+             headers={'Authorization': f'OAuth {tok}', 'offset': '0', 'file_size': str(size)}, timeout=600)
 
     def ready():
         s = call('GET', f'{GRAPH}/{cid}', {'fields': 'status_code', 'access_token': tok}).get('status_code')

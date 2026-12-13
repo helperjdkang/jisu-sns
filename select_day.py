@@ -18,7 +18,8 @@ if src.exists():
     d['panels_dir'] = str(panels)
     Path('content/current.json').write_text(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
     out['found'] = 'true'
-    out['already_published'] = str(Path(f'content/published/{date}.json').exists()).lower()
+    rep = Path(f'content/published/{date}.json')
+    out['already_published'] = str(rep.exists()).lower()
 lines = '\n'.join(f'{k}={v}' for k, v in out.items())
 print(lines)
 if os.environ.get('GITHUB_OUTPUT'):

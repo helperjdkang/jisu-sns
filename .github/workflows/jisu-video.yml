@@ -2,6 +2,7 @@ name: Jisu webtoon video
 on:
   schedule:
     - cron: '5 21 * * *'   # 06:05 KST every day -> render, then publish around 06:15-06:30
+    - cron: '40 21 * * *'  # 06:40 KST backup in case the first schedule is skipped (no double posting)
   workflow_dispatch:
     inputs:
       date:
@@ -133,6 +134,7 @@ jobs:
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           PUBLISH_ONLY: ${{ inputs.only || 'facebook,instagram,threads' }}
+          PUBLIC_VIDEO_URL: ${{ needs.pages.outputs.url && format('{0}v/{1}.mp4', needs.pages.outputs.url, needs.render.outputs.date) || '' }}
           THREADS_VIDEO_URL: ${{ needs.pages.outputs.url && format('{0}v/{1}.mp4', needs.pages.outputs.url, needs.render.outputs.date) || '' }}
       - name: Record result
         if: always()
@@ -142,4 +144,5 @@ jobs:
           git config user.name "jisu-sns bot"
           git config user.email "actions@users.noreply.github.com"
           git add content/published
+          git checkout -- content/current.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "Publish report ${{ needs.render.outputs.date }}" && git pull --rebase && git push)
