@@ -6,5 +6,9 @@ jobs:
   t:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 share_probe.py https://share.gemini.google/tgkr1Lczy2pz
+      - run: |
+          pip -q install pillow
+          for s in "=s1344-rw" "=s0" "=s2048" "=d"; do
+            curl -sL -A "Mozilla/5.0" -o img "https://lh3.googleusercontent.com/gg/AATV_T6PAigyfNAY5m0oaLohkvHX6PqGEzlcTQCIkEeik7IcWdUHZTrScCJdFmQN6GAOoHQwZof0BXK23M8jtT1Wk7vbWbqOGCcXHQDE-l3wEXY7vrugwiIBtwvFFzSCDC7gsOlnBtQziZznKcV1clQZBl0waj7aVSBk2TjEF6NYWIMBy9nm0f_-$s" -w "$s %{http_code} %{content_type} %{size_download}\n"
+            python3 -c "from PIL import Image;print(Image.open('img').size)" 2>/dev/null || true
+          done
