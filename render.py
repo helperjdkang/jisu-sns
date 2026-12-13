@@ -38,7 +38,10 @@ def scene_image(i):
     """One panel per scene: assets/panels/p{i}.jpg, or a cell of the legacy atlas."""
     panel = Path(CONTENT.get('panels_dir', 'assets/panels')) / f'p{i}.jpg'
     if panel.is_file():
-        return Image.open(panel).convert('RGB')
+        im = Image.open(panel).convert('RGB')
+        if i % 2 == 1:  # bottom panels carry Gemini's corner mark; trim the last 8%
+            im = im.crop((0, 0, im.width, int(im.height * 0.92)))
+        return im
     atlas = Image.open(io.BytesIO(base64.b64decode(Path(CONTENT['atlas']).read_text()))).convert('RGB')
     cols, rows = CONTENT['columns'], CONTENT['rows']
     w, h = atlas.size
