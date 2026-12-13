@@ -1,0 +1,18 @@
+name: Threads URL check (no posting)
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        required: true
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sI "${{ inputs.url }}" | head -5
+          python3 threads_check.py "${{ inputs.url }}"
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
