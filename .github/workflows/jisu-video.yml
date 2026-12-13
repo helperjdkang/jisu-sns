@@ -41,7 +41,10 @@ jobs:
         id: flags
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then p=true; else p="${{ inputs.publish }}"; fi
-          if [ "${{ steps.day.outputs.found }}" != "true" ] || [ "${{ steps.day.outputs.already_published }}" = "true" ]; then p=false; fi
+          retry=false
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ inputs.only }}" ] && [ "${{ inputs.only }}" != "facebook,instagram,threads" ]; then retry=true; fi
+          if [ "${{ steps.day.outputs.found }}" != "true" ]; then p=false; fi
+          if [ "${{ steps.day.outputs.already_published }}" = "true" ] && [ "$retry" != "true" ]; then p=false; fi
           echo "publish=$p" >> "$GITHUB_OUTPUT"; echo "publish=$p"
       - uses: actions/setup-python@v5
         if: steps.day.outputs.found == 'true'
@@ -140,7 +143,16 @@ jobs:
         if: always()
         run: |
           mkdir -p content/published
-          [ -f output/publish-report.json ] && cp output/publish-report.json "content/published/${{ needs.render.outputs.date }}.json" || exit 0
+          [ -f output/publish-report.json ] || exit 0
+          python3 - "content/published/${{ needs.render.outputs.date }}.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          dst = Path(sys.argv[1]); new = json.loads(Path('output/publish-report.json').read_text())
+          old = json.loads(dst.read_text()) if dst.exists() else {'results': {}}
+          old.setdefault('results', {}).update(new.get('results', {}))
+          old['batch_id'] = new.get('batch_id') or old.get('batch_id')
+          dst.write_text(json.dumps(old, ensure_ascii=False, indent=2) + '\n')
+          PY
           git config user.name "jisu-sns bot"
           git config user.email "actions@users.noreply.github.com"
           git add content/published
