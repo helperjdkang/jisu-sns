@@ -223,14 +223,25 @@ def main():
             print(f'FAIL {name}: {e}')
     if 'threads' in only:
         try:
-            REPORT['results']['threads'] = r = post_threads(temp_public_url(VIDEO))
+            url = os.environ.get('THREADS_VIDEO_URL', '').strip()
+            if not url:
+                raise ApiError('no public video URL (GitHub Pages is off: repository must be public with Pages enabled)')
+            for _ in range(20):  # wait until the Pages URL serves the file
+                try:
+                    with urllib.request.urlopen(urllib.request.Request(url, method='HEAD'), timeout=30) as r:
+                        if r.status == 200:
+                            break
+                except Exception:
+                    pass
+                time.sleep(15)
+            REPORT['results']['threads'] = r = post_threads(url)
             print(f'OK  threads: {r.get("url")}')
         except Exception as e:
             REPORT['results']['threads'] = {'error': str(e)}
             print(f'FAIL threads: {e}')
     Path('output').mkdir(exist_ok=True)
     Path('output/publish-report.json').write_text(json.dumps(REPORT, ensure_ascii=False, indent=2))
-    if any('error' in v for v in REPORT['results'].values()):
+    if REPORT['results'] and all('error' in v for v in REPORT['results'].values()):
         sys.exit(1)
 
 

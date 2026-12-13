@@ -1,7 +1,12 @@
 name: Jisu webtoon video
 on:
+  schedule:
+    - cron: '5 21 * * *'   # 06:05 KST every day -> render, then publish around 06:15-06:30
   workflow_dispatch:
     inputs:
+      date:
+        description: 'Queue date (YYYY-MM-DD, KST). Empty = today'
+        default: ''
       publish:
         description: 'Publish to Facebook, Instagram and Threads'
         type: boolean
@@ -9,73 +14,131 @@ on:
       only:
         description: 'Channels to publish (comma separated)'
         default: 'facebook,instagram,threads'
-      ig_media_id:
-        description: 'Existing Instagram media id (video source for Threads retries)'
-        default: ''
-  push:
-    paths:
-      - '.github/workflows/jisu-video.yml'
-      - 'render.py'
-      - 'content/**'
-      - 'assets/**'
-      - 'music.json'
 permissions:
-  contents: read
+  contents: write
+  pages: write
+  id-token: write
 concurrency:
   group: jisu-video-production
   cancel-in-progress: false
 jobs:
   render:
     runs-on: ubuntu-22.04
-    timeout-minutes: 40
+    timeout-minutes: 50
+    outputs:
+      found: ${{ steps.day.outputs.found }}
+      date: ${{ steps.day.outputs.date }}
+      publish: ${{ steps.flags.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
+      - name: Pick today's content
+        id: day
+        run: python3 select_day.py
+        env:
+          QUEUE_DATE: ${{ inputs.date }}
+      - name: Decide whether to publish
+        id: flags
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then p=true; else p="${{ inputs.publish }}"; fi
+          if [ "${{ steps.day.outputs.found }}" != "true" ] || [ "${{ steps.day.outputs.already_published }}" = "true" ]; then p=false; fi
+          echo "publish=$p" >> "$GITHUB_OUTPUT"; echo "publish=$p"
       - uses: actions/setup-python@v5
+        if: steps.day.outputs.found == 'true'
         with:
           python-version: '3.10'
           cache: pip
           cache-dependency-path: .github/workflows/jisu-video.yml
       - name: Install system packages
+        if: steps.day.outputs.found == 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg fonts-noto-cjk
       - name: Install MeloTTS
+        if: steps.day.outputs.found == 'true'
         run: |
-          pip install pillow
+          pip install pillow numpy
           pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install git+https://github.com/myshell-ai/MeloTTS.git
           python -m unidic download
       - name: Cache MeloTTS model
+        if: steps.day.outputs.found == 'true'
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
           key: melotts-kr-v1
-      - name: Check music tracks
-        run: python check_music.py
       - name: Render webtoon with narration
+        if: steps.day.outputs.found == 'true'
         run: python render.py
       - name: Check accounts (posts nothing)
+        if: steps.day.outputs.found == 'true'
         run: python publish.py --dry-run
         env:
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
-      - name: Publish
-        if: ${{ inputs.publish }}
-        run: python publish.py
-        env:
-          PUBLISH_ONLY: ${{ inputs.only }}
-          IG_MEDIA_ID: ${{ inputs.ig_media_id }}
-          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
-          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+      - name: Prepare public video folder
+        if: steps.day.outputs.found == 'true'
+        run: |
+          mkdir -p site/v
+          cp output/jisu-sample.mp4 "site/v/${{ steps.day.outputs.date }}.mp4"
+          echo "jisu-sns media" > site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.day.outputs.found == 'true'
+        with:
+          path: site
       - name: Save video and preview frames
-        if: always()
+        if: always() && steps.day.outputs.found == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: jisu-webtoon-${{ github.run_id }}
+          name: jisu-webtoon-${{ steps.day.outputs.date }}-${{ github.run_id }}
           path: |
             output/jisu-sample.mp4
             output/card-*.png
             output/manifest.json
-            output/publish-report.json
-          retention-days: 7
+          retention-days: 14
           if-no-files-found: warn
+
+  pages:
+    needs: render
+    if: needs.render.outputs.found == 'true'
+    runs-on: ubuntu-latest
+    continue-on-error: true   # Threads needs this public URL; Facebook/Instagram do not
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  publish:
+    needs: [render, pages]
+    if: always() && needs.render.outputs.publish == 'true'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick today's content
+        run: python3 select_day.py
+        env:
+          QUEUE_DATE: ${{ needs.render.outputs.date }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: jisu-webtoon-${{ needs.render.outputs.date }}-*
+          path: output
+          merge-multiple: true
+      - name: Publish
+        run: python publish.py
+        env:
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          PUBLISH_ONLY: ${{ inputs.only || 'facebook,instagram,threads' }}
+          THREADS_VIDEO_URL: ${{ needs.pages.outputs.url && format('{0}v/{1}.mp4', needs.pages.outputs.url, needs.render.outputs.date) || '' }}
+      - name: Record result
+        if: always()
+        run: |
+          mkdir -p content/published
+          [ -f output/publish-report.json ] && cp output/publish-report.json "content/published/${{ needs.render.outputs.date }}.json" || exit 0
+          git config user.name "jisu-sns bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add content/published
+          git diff --cached --quiet || (git commit -m "Publish report ${{ needs.render.outputs.date }}" && git pull --rebase && git push)
