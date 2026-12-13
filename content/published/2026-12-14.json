@@ -1,8 +1,15 @@
 {
   "batch_id": "20261214-dui-first-offense",
   "results": {
-    "facebook": {"url": "https://www.facebook.com/reel/1493080699426275/"},
-    "instagram": {"error": "400 ProcessingFailedError (resumable upload) - retry pending"},
-    "threads": {"url": "https://www.threads.com/@helperjd611/post/Dg57fDVPaqG"}
+    "facebook": {
+      "url": "https://www.facebook.com/reel/1493080699426275/"
+    },
+    "instagram": {
+      "id": "18117380678177092",
+      "url": "https://www.instagram.com/reel/Dg58NB8vJLD/"
+    },
+    "threads": {
+      "url": "https://www.threads.com/@helperjd611/post/Dg57fDVPaqG"
+    }
   }
 }
