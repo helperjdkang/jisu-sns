@@ -1,0 +1,23 @@
+name: Fetch Gemini panels
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'content/queue/**'
+permissions:
+  contents: write
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip -q install pillow numpy && python3 fetch_panels.py
+      - name: Commit panels
+        run: |
+          git config user.name "jisu-sns bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add assets/queue
+          git diff --cached --quiet || (git commit -m "Add Gemini panels for queued days" && git pull --rebase && git push)

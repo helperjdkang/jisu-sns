@@ -48,5 +48,10 @@
     }
   ],
   "detail_title": "인허가 보완요구서 받았을 때, 이렇게 답하세요",
-  "images": []
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T4HQG84NXJvU6xnNKAAirvv2dRgtiJQ5Y2sOG_LfqIn__jMpTxGLxvdJbG3zH4tODhzwZe5saEOjwfH5gX4Bj8aRMqVr5DKHAI3TwBa8Nuo_-0Bxxmz-cVAlgPkvu8y6Yv9QfJ6v-3zDMQ93CjXiMuKT-gbjiaBH_wi9JTAbfv1P9pvmdoG",
+    "https://lh3.googleusercontent.com/gg/AATV_T76kUsCYYYUw9I1V5LHJGPCug__SSMaGekxdXrUrqnaqrINbCPRxa-aZIb3ghbTrQn5p0oThDkCnqIwV4DBEUBBg7aQuroo0jD2JvSDakz08WRt4pNQx9xLS1U6-6qM6yId7nWcVj2WJuQGBuKM3A1fflFGxBbpTwF8gG0T_sy8S6aKu79B",
+    "https://lh3.googleusercontent.com/gg/AATV_T7fa5LUjqdDcsyawZpkLY9_N0Jb8lJ0_wLLqyAB7KPRfWs_YvKEGgtcSr0ArNYAXxPyenNIaY1lRcV1mtFKpj1dFD-5SDMDiEu53Tw3wmWCm23w2dewra9o5OKaTNbfU8c7KPa6XXTrc47k_AbqpoCp4V8OVx8Ck1-VtJvyR7HyQyvcmhc"
+  ],
+  "gemini_share": "https://share.gemini.google/EsFZPL1PYQKj"
 }
