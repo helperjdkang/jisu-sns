@@ -20,27 +20,38 @@ def download(url):
     raise SystemExit(f'download failed: {url[:60]}... {err}')
 
 def trim_border(im):
-    """Cut the light outer margin and the dark panel frame."""
+    """Cut the light outer margin and the dark panel frame (only near the edges)."""
     a = np.asarray(im.convert('L')).astype(int)
+    h, w = a.shape
     dark = a < 110
-    rows = np.where(dark.mean(axis=1) > 0.5)[0]
-    cols = np.where(dark.mean(axis=0) > 0.5)[0]
-    if len(rows) >= 2 and len(cols) >= 2:
-        im = im.crop((cols[0], rows[0], cols[-1] + 1, rows[-1] + 1))
+    r = dark.mean(axis=1) > 0.5
+    c = dark.mean(axis=0) > 0.5
+    top = next((i for i in range(int(h * .15)) if r[i]), 0)
+    bot = next((i for i in range(h - 1, int(h * .85), -1) if r[i]), h - 1)
+    lef = next((i for i in range(int(w * .15)) if c[i]), 0)
+    rig = next((i for i in range(w - 1, int(w * .85), -1) if c[i]), w - 1)
+    im = im.crop((lef, top, rig + 1, bot + 1))
     w, h = im.size
     m = max(4, w // 120)
     return im.crop((m, m, w - m, h - m))
 
 def split(im):
+    """Find the gutter: the longest run of near-white rows in the middle 30-70% band."""
     a = np.asarray(im.convert('L')).astype(float)
     h = a.shape[0]
-    lo, hi = int(h * 0.35), int(h * 0.65)
-    bright = (a[lo:hi] > 225).mean(axis=1)
-    if bright.max() > 0.9:
-        rows = np.where(bright > 0.9)[0] + lo
-        g0, g1 = rows[0], rows[-1]
-    else:
-        g0 = g1 = h // 2
+    lo, hi = int(h * 0.30), int(h * 0.70)
+    bright = (a[lo:hi] > 225).mean(axis=1) > 0.9
+    best, cur, start = (0, h // 2, h // 2), 0, 0
+    for i, v in enumerate(bright):
+        if v:
+            if cur == 0:
+                start = i
+            cur += 1
+            if cur > best[0]:
+                best = (cur, lo + start, lo + i)
+        else:
+            cur = 0
+    g0, g1 = (best[1], best[2]) if best[0] >= 3 else (h // 2, h // 2)
     return [trim_border(im.crop((0, 0, im.width, g0))), trim_border(im.crop((0, g1 + 1, im.width, h)))]
 
 def main(dates):
