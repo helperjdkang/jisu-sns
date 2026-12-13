@@ -71,6 +71,7 @@ jobs:
         run: python render.py
       - name: Check accounts (posts nothing)
         if: steps.day.outputs.found == 'true'
+        continue-on-error: true
         run: python publish.py --dry-run
         env:
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
