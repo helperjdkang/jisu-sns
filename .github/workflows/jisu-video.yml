@@ -40,7 +40,11 @@ jobs:
       - name: Decide whether to publish
         id: flags
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then p=true; else p="${{ inputs.publish }}"; fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            h=$(TZ=Asia/Seoul date +%-H)
+            # GitHub schedules can run hours late: only post between 06:00 and 08:59 KST
+            if [ "$h" -ge 6 ] && [ "$h" -le 8 ]; then p=true; else p=false; echo "late schedule ($h h KST): not posting"; fi
+          else p="${{ inputs.publish }}"; fi
           retry=false
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ inputs.only }}" ] && [ "${{ inputs.only }}" != "facebook,instagram,threads" ]; then retry=true; fi
           if [ "${{ steps.day.outputs.found }}" != "true" ]; then p=false; fi
