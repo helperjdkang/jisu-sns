@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-23",
+  "batch_id": "20261223-dui-refusal",
+  "title": "음주측정 거부 면허취소, 수치가 없는데도요?",
+  "summary": "측정거부는 수치에 따른 취소와 다른 사유예요. 이해를 돕기 위한 가상 사례예요.",
+  "detail_url": "https://hangsim.kr/jd-guide/dui-refusal/",
+  "hashtags": "#음주측정거부 #면허취소 #음주운전 #행정심판 #대전행정사 #지수행정사사무소",
+  "cast": [
+    "성민 씨 - 40대 한국 남성 인테리어 자영업자, 짧은 스포츠머리, 베이지 작업 점퍼",
+    "행정사 - 40대 한국 남성, 짧은 검은 머리, 둥근 안경, 남색 정장"
+  ],
+  "scenes": [
+    {
+      "heading": "가상 사례 · 1",
+      "title": "측정이 안 됐는데\n면허취소?",
+      "narration": "성민 씨는 측정기를 세 번 불었지만 제대로 측정되지 않아 측정거부로 처리됐습니다.",
+      "image_prompt": "밤 단속 현장에서 성민 씨가 호흡측정기 앞에서 숨을 고르며 당황하는 모습"
+    },
+    {
+      "heading": "가상 사례 · 2",
+      "title": "수치가 없으니\n괜찮지 않을까?",
+      "narration": "측정값이 없다는 이유만으로 취소 근거가 없다고 볼 수는 없습니다.",
+      "image_prompt": "성민 씨가 집에서 처분서를 보며 고개를 갸웃하는 모습"
+    },
+    {
+      "heading": "체크 · 1",
+      "title": "처분 사유부터\n확인",
+      "narration": "처분서가 어떤 사유로 취소했는지 먼저 보고, 형사사건과는 나눠서 검토합니다.",
+      "image_prompt": "행정사가 처분서의 사유 칸을 손가락으로 짚으며 설명하는 모습"
+    },
+    {
+      "heading": "체크 · 2",
+      "title": "당시 상황을\n시간순으로",
+      "narration": "경찰이 몇 번, 어떻게 요구했는지와 내 대답을 시간순으로 적고, 기억과 자료를 구분합니다.",
+      "image_prompt": "성민 씨가 노트에 시간순 목록을 적고 행정사가 옆에서 지켜보는 모습"
+    },
+    {
+      "heading": "체크 · 3",
+      "title": "건강 사정은\n기록으로",
+      "narration": "호흡이 어려운 사정이 있었다면 진료기록, 단속 영상, 채혈 요구 여부를 함께 확인합니다.",
+      "image_prompt": "행정사가 진료기록 서류와 영상 캡처를 나란히 놓고 비교하는 모습"
+    },
+    {
+      "heading": "상담 안내",
+      "title": "없던 사유는\n만들지 마세요",
+      "narration": "생계 사정만으로 감경을 기대하긴 어렵습니다. 사실 그대로 정리해 상담받아 보세요.",
+      "image_prompt": "성민 씨가 서류철을 들고 사무실 문을 나서며 가볍게 고개를 숙이는 모습"
+    }
+  ],
+  "detail_title": "음주측정 거부 면허취소 구제｜불응 사실·요구 경위·필요적 취소",
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T7mV-jnIWNU8Zi_4NVqX8ZJWngrbC2MhwE5t-RYkgbc-XMwdpdseiLatHuMfeQF7RGZ3WUcGWDvA1TcpwLTnRdJkN1RJzZsw_Wn0d51Y_MTmDdG-tzIR07-qcfDYoMEmdrfjsuz-7AI1tMHdzMEdXaleSbaM0gv3ZSKbIsbaV_tyP8Xn3jV",
+    "https://lh3.googleusercontent.com/gg/AATV_T6oK9n7HOZ8qzAYlqBsEf_gZPPsK7zGJAA_1ZomysXizh5VvhTwxZ1zP56_l-mzSgWjZ_CdXBzD6ebhMLNbuAm_gJ89eTGEU3WDNJr1rOr00B_FPc96DZw73qNTmnmKPZPgC2oyalAhSlNgCSfjwwgavQjnQPWz5DrHCitDaw0iX_7fs5Kx",
+    "https://lh3.googleusercontent.com/gg/AATV_T6CagsRKbrsBOksj0zyjc9BZTJ1dsNTijNj-iQ6eXvipG742E4mytLdhwj3p55h3hNHTRoLxt7WSyFqWfHVogRrmvzRCzePGcGdybE9l-gCLlTIUbQPh_UE5royeIba7lC6JAvdDHbfaH8MyhSYsRtA1j3l5m9b_xAFbJJoAGyb6BQqwTa0"
+  ],
+  "gemini_share": "https://share.gemini.google/0u0C3KEcdg7V"
+}

@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-26",
+  "batch_id": "20261226-dui-stay-execution",
+  "title": "행정심판 내면 운전해도 되나요?",
+  "summary": "청구만으로 면허취소 효력은 멈추지 않아요. 이해를 돕기 위한 가상 사례예요.",
+  "detail_url": "https://hangsim.kr/jd-guide/dui-stay-execution/",
+  "hashtags": "#집행정지 #면허취소 #행정심판 #무면허운전 #대전행정사 #지수행정사사무소",
+  "cast": [
+    "영수 씨 - 40대 한국 남성 학원 차량 기사, 짧은 반곱슬 머리, 남색 패딩 조끼",
+    "행정사 - 40대 한국 남성, 짧은 검은 머리, 둥근 안경, 남색 정장"
+  ],
+  "scenes": [
+    {
+      "heading": "가상 사례 · 1",
+      "title": "행정심판\n접수했으니까…",
+      "narration": "학원 차량 기사 영수 씨. 면허취소에 행정심판을 청구하고 접수증을 받았습니다.",
+      "image_prompt": "영수 씨가 접수증을 들고 학원 승합차 앞에서 안도하는 모습"
+    },
+    {
+      "heading": "가상 사례 · 2",
+      "title": "이제 운전해도\n되는 거죠?",
+      "narration": "하지만 접수증은 운전 허가가 아닙니다. 결정 전에 운전하면 무면허운전이 됩니다.",
+      "image_prompt": "영수 씨가 차 열쇠를 꽂으려다 멈칫하는 모습"
+    },
+    {
+      "heading": "체크 · 1",
+      "title": "효력은\n자동으로 안 멈춰요",
+      "narration": "행정심판을 청구해도 면허취소 효력은 자동으로 멈추지 않습니다.",
+      "image_prompt": "행정사가 글자 없는 두 단계 흐름도 그림을 보여주며 설명하는 모습"
+    },
+    {
+      "heading": "체크 · 2",
+      "title": "집행정지는\n따로 신청",
+      "narration": "운전을 계속해야 할 중대한 손해와 급한 사정이 있다면 집행정지를 따로 신청합니다.",
+      "image_prompt": "행정사와 영수 씨가 신청서를 함께 작성하는 모습"
+    },
+    {
+      "heading": "체크 · 3",
+      "title": "손해는\n자료로 연결",
+      "narration": "근무 계약, 배차표처럼 실제 손해와 날짜를 보여주는 자료로 생계 사정을 연결합니다.",
+      "image_prompt": "영수 씨가 배차표와 근무 계약서를 책상에 펼쳐 놓는 모습"
+    },
+    {
+      "heading": "상담 안내",
+      "title": "결정문으로\n확인하세요",
+      "narration": "집행정지가 돼도 본안은 기각될 수 있습니다. 말보다 결정문의 기간과 조건을 확인하세요.",
+      "image_prompt": "영수 씨가 결정문을 꼼꼼히 읽고 달력에 날짜를 표시하는 모습"
+    }
+  ],
+  "detail_title": "면허취소 집행정지 신청｜행정심판 중 운전할 수 있나요?",
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T4zHCfT7Ce39jcUnxv5FgeJsrabeQJT7tgDzw6hppr9lr8Q8h4dcfSVVc0V-MfGVZBIl2OLsaRPNdqrFOZgMQSePfB67lRfPj2shhu9V6Rsd8YcowQXjlk608fJvYCPs7paHdpZ3l1cA00AgkfVFfIjC5KRV5Ga8Ut_rG3fCaGMN568i44",
+    "https://lh3.googleusercontent.com/gg/AATV_T47mfQFPMR3o11H0ZOALxRQgK_gZol2vQb4e08cqyQcZ8Mz1s8CkmCpMGHzv6J4BGJZyWgYI3dPvJKHEV4lNNJKABwgcSKJmXsjPAOHhx9Q4E72M0RVg2LiGCVLbP8Cg4VLrEuXu5dRHSpgetKc0Ts5a4Vg8efuiEvMj-eVulQ8zTx3X_Ep",
+    "https://lh3.googleusercontent.com/gg/AATV_T5fTTAfNrbUQ1PpAGJ6_V9WRmLfLqb-ruayhvLbGwimyh2A5nbOqFKfwbJKjTD_VryUZ_-yuMUOitLAyjmVhwH42myxlpTHBMu3fpRwtwJvR5OxmqGkBLLIG-qTQUv29gX1UQFH_0hnZDRJKh8hpFsEpRtFLNnJOrr0VYSIWl9NsfZqWyw"
+  ],
+  "gemini_share": "https://share.gemini.google/WLYO862fh4VW"
+}

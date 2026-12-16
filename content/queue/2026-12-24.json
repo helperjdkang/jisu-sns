@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-24",
+  "batch_id": "20261224-building-use-before-lease",
+  "title": "가게 계약 전, 건축물 용도부터 보셨나요?",
+  "summary": "옆 가게가 영업 중이어도 내 업종이 되는지는 따로 확인해야 해요. 이해를 돕기 위한 가상 사례예요.",
+  "detail_url": "https://inga.helperjd.com/insights/building-use-before-lease/",
+  "hashtags": "#창업준비 #건축물대장 #용도변경 #임대차계약 #대전행정사 #지수행정사사무소",
+  "cast": [
+    "예린 대표 - 20대 후반 한국 여성 베이커리 창업 준비생, 어깨 길이 생머리, 머스터드색 니트",
+    "행정사 - 40대 한국 남성, 짧은 검은 머리, 둥근 안경, 남색 정장"
+  ],
+  "scenes": [
+    {
+      "heading": "가상 사례 · 1",
+      "title": "새해엔\n내 빵집 오픈!",
+      "narration": "새해 베이커리 창업을 준비하는 예린 대표. 마음에 쏙 드는 상가를 찾았습니다.",
+      "image_prompt": "빈 상가 안에서 예린 대표가 두 팔을 벌리고 설레는 표정으로 둘러보는 모습"
+    },
+    {
+      "heading": "가상 사례 · 2",
+      "title": "옆 가게도 하니까\n괜찮겠지?",
+      "narration": "같은 건물에 다른 가게가 영업 중이어도, 내 업종 요건까지 맞는다는 뜻은 아닙니다.",
+      "image_prompt": "예린 대표가 계약서에 서명하려다 펜을 멈추고 망설이는 모습"
+    },
+    {
+      "heading": "체크 · 1",
+      "title": "건축물대장\n층·호 용도 확인",
+      "narration": "계약 전에 건축물대장에서 내가 쓸 층과 호의 용도를 먼저 확인합니다.",
+      "image_prompt": "행정사가 노트북 화면의 건축물대장을 가리키며 설명하는 모습"
+    },
+    {
+      "heading": "체크 · 2",
+      "title": "도면과 현장\n다른 곳 기록",
+      "narration": "실제 구조가 대장이나 도면과 다른 곳이 있는지 사진과 메모로 남깁니다.",
+      "image_prompt": "예린 대표가 상가 벽을 사진 찍고 도면과 비교하는 모습"
+    },
+    {
+      "heading": "체크 · 3",
+      "title": "설비 계획과\n문의 기록",
+      "narration": "설치할 오븐과 환기, 위생 설비를 정리하고, 관할부서 문의 날짜와 답변을 적어 둡니다.",
+      "image_prompt": "예린 대표가 오븐 그림이 있는 계획표와 통화 메모를 정리하는 모습"
+    },
+    {
+      "heading": "상담 안내",
+      "title": "서명 전에\n한 번 더",
+      "narration": "용도변경이나 추가 시설이 필요할 수 있습니다. 계약서에 서명하기 전에 꼭 확인하세요.",
+      "image_prompt": "예린 대표가 행정사와 악수하고 서류 봉투를 들고 웃는 모습"
+    }
+  ],
+  "detail_title": "영업장 임대차계약 전 건축물 용도·시설 확인",
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T6r7RsqpAmHaTMcZC2pz_gkY6mhNqEz7xR1Kw6yYuTWxjE2XH55HmAfikzkoM5B532AvbGapsdbxERfHot69QaOGYscaA7N7pka6UdyTuTdl3vVecpvHkvX0npE57ib1qQroQ2VKSjZkAeAr6uOYF0nAb1w30W99g6_6d7P_-JrQNJdlTtO",
+    "https://lh3.googleusercontent.com/gg/AATV_T4rOSoFe5dARUxjuF3TYnNkTWNf_lkU3-ARk5y41DwReLrCx1lrkrwIQh80vMStztDdAy0HbWYy_KzMBSVj6oclegYVqM8JSlZ8wGxvL_smv32fQmclzm-OXP7zQVchG0aPRVclo8uq5xUKKV-JGXffcBFrUVA6qdF7ArK4Mj3P6axn-cY",
+    "https://lh3.googleusercontent.com/gg/AATV_T4n_86DqGF7sAQ9PB5lD2z6NWI5JSnEormq7kCmZih6erkz3C12AGw4DQK6SBZ94BfjEN_s8TGDuTYhlyWPUd-TBSqmfetyvKaTKylp4PIOt_QAsepWrTAKIzcHITjO4YtUuh5VuWnxstNC-5iwR9Lo5i9aXA6qu6TN9lM9Nym2-TCs4il-"
+  ],
+  "gemini_share": "https://share.gemini.google/1POT03loJ1k1"
+}

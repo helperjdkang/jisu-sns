@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-21",
+  "batch_id": "20261221-hangover-driving",
+  "title": "전날 마시고 아침 운전, 괜찮을까요?",
+  "summary": "잠을 잤다고 음주운전 기준에서 빠지지 않아요. 이해를 돕기 위한 가상 사례예요.",
+  "detail_url": "https://hangsim.kr/jd-guide/dui-next-day-driving/",
+  "hashtags": "#숙취운전 #음주운전 #면허정지 #연말회식 #대전행정사 #지수행정사사무소",
+  "cast": [
+    "동훈 씨 - 30대 한국 남성 회사원, 짧은 검은 머리, 회색 코트에 흰 셔츠",
+    "행정사 - 40대 한국 남성, 짧은 검은 머리, 둥근 안경, 남색 정장"
+  ],
+  "scenes": [
+    {
+      "heading": "가상 사례 · 1",
+      "title": "회식 다음 날\n출근길 단속",
+      "narration": "연말 회식 다음 날 아침, 출근하던 동훈 씨가 음주단속에 걸렸습니다.",
+      "image_prompt": "이른 아침 도로 단속 현장에서 동훈 씨가 차 창문을 내리고 당황한 표정으로 경찰관을 보는 모습"
+    },
+    {
+      "heading": "가상 사례 · 2",
+      "title": "푹 잤는데\n왜 걸리죠?",
+      "narration": "충분히 잤다고 생각했지만, 잠을 잤다는 사실만으로 음주운전 기준에서 빠지지는 않습니다.",
+      "image_prompt": "동훈 씨가 머리를 감싸 쥐고 측정기 결과를 믿기 어렵다는 표정을 짓는 모습"
+    },
+    {
+      "heading": "체크 · 1",
+      "title": "숙취라서\n봐주는 기준은 없어요",
+      "narration": "숙취 사건이라고 따로 유리한 기준이 있는 건 아닙니다. 수치에 따른 일반 기준으로 봅니다.",
+      "image_prompt": "행정사 사무실에서 행정사가 수치 구간 표를 가리키며 차분히 설명하는 모습"
+    },
+    {
+      "heading": "체크 · 2",
+      "title": "시간 네 개를\n나눠 적기",
+      "narration": "마지막 음주, 잠든 시각과 일어난 시각, 운전 시각, 측정 시각을 나눠 적습니다.",
+      "image_prompt": "동훈 씨가 메모지에 시계 그림과 시간을 나란히 적는 모습"
+    },
+    {
+      "heading": "체크 · 3",
+      "title": "출근 목적은\n자료로 설명",
+      "narration": "출근 중이었는지, 업무에 운전이 필요한지는 근무 기록 같은 자료로 따로 보여줘야 합니다.",
+      "image_prompt": "행정사가 근무 기록과 서류를 정리해 동훈 씨에게 보여주는 모습"
+    },
+    {
+      "heading": "상담 안내",
+      "title": "많이 마신 다음 날은\n운전 쉬기",
+      "narration": "몇 시간 자면 깨는지는 사람마다 다릅니다. 많이 마신 다음 날엔 운전을 쉬는 게 가장 안전합니다.",
+      "image_prompt": "동훈 씨가 자동차 열쇠를 내려놓고 버스 정류장으로 걸어가는 모습"
+    }
+  ],
+  "detail_title": "숙취운전 면허취소｜전날 음주·다음 날 출근·측정시각 검토",
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T4Q2KvgUwbYbIO2nfG_zXHKnmnGgwh2HY4z-Wj7aLOCVZjJhPdbBWNK2V2SXVAtEA5lu_0WVcgBNnVa-mFqI59FHnMCcj1IeO7nUac-JasjiZWfYmWBTj2oUl7Gq__dOoxDNL-8BlCIOrpHu-GVgtepO57QLmL-oHFRNRgaa8PVcP9WkZry",
+    "https://lh3.googleusercontent.com/gg/AATV_T7SfR4cwgopbTTdH8kjRjnrLBrr8FrZIwixVgFBAGSU02Tq5RvabT5fcPXvXs59MYE_TDWyjNphiM29IOeqAjWnS5Mwu_IJcsA1MyTgbp2cTSVckRydqpwrqlsnjxL9CH8jH4HN3XSh9YL8BE3GctMsdUmZzobnzLnc7H_i9cBNmJEyLAw",
+    "https://lh3.googleusercontent.com/gg/AATV_T62Owx0xXZ9Ov7fXMFd4SIWSFDK7M3c6RuaIEvpaDOj_Ppzf06julEz4rckbobLgWWyREmvgdYqjU0v3F4NuYEMPOor9OuawMGC54Hl5R9M5sBeH4Oas97e3p00Evqz1rloLd7vZVFQmSnTQCLD_J8pDXBg-Kc1z90RxG_JXcFKPOjpcn4"
+  ],
+  "gemini_share": "https://share.gemini.google/PVijockibYiH"
+}
