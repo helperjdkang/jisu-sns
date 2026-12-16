@@ -1,8 +1,20 @@
 name: Jisu webtoon video
 on:
   schedule:
-    - cron: '5 21 * * *'   # 06:05 KST every day -> render, then publish around 06:15-06:30
-    - cron: '40 21 * * *'  # 06:40 KST backup in case the first schedule is skipped (no double posting)
+    # GitHub runs schedules late or drops them when busy (12/14-16 ran 12+ hours late),
+    # so try many times through the morning at off-peak minutes. Only the first run
+    # that gets through posts; the rest see today's report and stop before rendering.
+    - cron: '3 21 * * *'   # 06:03 KST
+    - cron: '17 21 * * *'  # 06:17 KST
+    - cron: '33 21 * * *'  # 06:33 KST
+    - cron: '47 21 * * *'  # 06:47 KST
+    - cron: '3 22 * * *'   # 07:03 KST
+    - cron: '17 22 * * *'  # 07:17 KST
+    - cron: '33 22 * * *'  # 07:33 KST
+    - cron: '47 22 * * *'  # 07:47 KST
+    - cron: '3 23 * * *'   # 08:03 KST
+    - cron: '17 23 * * *'  # 08:17 KST
+    - cron: '33 23 * * *'  # 08:33 KST
   workflow_dispatch:
     inputs:
       date:
@@ -15,6 +27,10 @@ on:
       only:
         description: 'Channels to publish (comma separated)'
         default: 'facebook,instagram,threads'
+env:
+  # If every morning schedule was missed, a late schedule still posts today's content
+  # up to this hour (KST). Set to 8 to never post after the morning window.
+  LATE_POST_UNTIL_KST: '21'
 permissions:
   contents: write
   pages: write
@@ -27,11 +43,13 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 50
     outputs:
-      found: ${{ steps.day.outputs.found }}
+      found: ${{ steps.flags.outputs.work }}
       date: ${{ steps.day.outputs.date }}
       publish: ${{ steps.flags.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}   # latest commit, so a report pushed by an earlier run is seen
       - name: Pick today's content
         id: day
         run: python3 select_day.py
@@ -42,60 +60,67 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
             h=$(TZ=Asia/Seoul date +%-H)
-            # GitHub schedules can run hours late: only post between 06:00 and 08:59 KST
-            if [ "$h" -ge 6 ] && [ "$h" -le 8 ]; then p=true; else p=false; echo "late schedule ($h h KST): not posting"; fi
+            # Post between 06:00 and 08:59 KST; a late schedule still posts until LATE_POST_UNTIL_KST
+            # when nothing went out this morning (already_published below stops double posting)
+            if [ "$h" -ge 6 ] && [ "$h" -le 8 ]; then p=true
+            elif [ "$h" -ge 9 ] && [ "$h" -le "$LATE_POST_UNTIL_KST" ]; then p=true; echo "late schedule ($h h KST): morning was missed, posting now"
+            else p=false; echo "schedule outside posting hours ($h h KST): not posting"; fi
           else p="${{ inputs.publish }}"; fi
           retry=false
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ inputs.only }}" ] && [ "${{ inputs.only }}" != "facebook,instagram,threads" ]; then retry=true; fi
           if [ "${{ steps.day.outputs.found }}" != "true" ]; then p=false; fi
           if [ "${{ steps.day.outputs.already_published }}" = "true" ] && [ "$retry" != "true" ]; then p=false; fi
           echo "publish=$p" >> "$GITHUB_OUTPUT"; echo "publish=$p"
+          # Scheduled runs with nothing to post stop here instead of rendering again
+          work="${{ steps.day.outputs.found }}"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$p" != "true" ]; then work=false; fi
+          echo "work=$work" >> "$GITHUB_OUTPUT"; echo "work=$work"
       - uses: actions/setup-python@v5
-        if: steps.day.outputs.found == 'true'
+        if: steps.flags.outputs.work == 'true'
         with:
           python-version: '3.10'
           cache: pip
           cache-dependency-path: .github/workflows/jisu-video.yml
       - name: Install system packages
-        if: steps.day.outputs.found == 'true'
+        if: steps.flags.outputs.work == 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg fonts-noto-cjk
       - name: Install MeloTTS
-        if: steps.day.outputs.found == 'true'
+        if: steps.flags.outputs.work == 'true'
         run: |
           pip install pillow numpy
           pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install git+https://github.com/myshell-ai/MeloTTS.git
           python -m unidic download
       - name: Cache MeloTTS model
-        if: steps.day.outputs.found == 'true'
+        if: steps.flags.outputs.work == 'true'
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
           key: melotts-kr-v1
       - name: Render webtoon with narration
-        if: steps.day.outputs.found == 'true'
+        if: steps.flags.outputs.work == 'true'
         run: python render.py
       - name: Check accounts (posts nothing)
-        if: steps.day.outputs.found == 'true'
+        if: steps.flags.outputs.work == 'true'
         continue-on-error: true
         run: python publish.py --dry-run
         env:
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
       - name: Prepare public video folder
-        if: steps.day.outputs.found == 'true'
+        if: steps.flags.outputs.work == 'true'
         run: |
           mkdir -p site/v
           cp output/jisu-sample.mp4 "site/v/${{ steps.day.outputs.date }}.mp4"
           echo "jisu-sns media" > site/index.html
       - uses: actions/upload-pages-artifact@v3
-        if: steps.day.outputs.found == 'true'
+        if: steps.flags.outputs.work == 'true'
         with:
           path: site
       - name: Save video and preview frames
-        if: always() && steps.day.outputs.found == 'true'
+        if: always() && steps.flags.outputs.work == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: jisu-webtoon-${{ steps.day.outputs.date }}-${{ github.run_id }}
@@ -126,16 +151,32 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
       - name: Pick today's content
+        id: day
         run: python3 select_day.py
         env:
           QUEUE_DATE: ${{ needs.render.outputs.date }}
+      - name: Stop if another run already posted today
+        id: guard
+        run: |
+          go=true
+          if [ "${{ steps.day.outputs.already_published }}" = "true" ]; then
+            only="${{ inputs.only }}"
+            if [ "${{ github.event_name }}" != "workflow_dispatch" ] || [ -z "$only" ] || [ "$only" = "facebook,instagram,threads" ]; then
+              go=false; echo "already posted for ${{ needs.render.outputs.date }}: skipping"
+            fi
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
+        if: steps.guard.outputs.go == 'true'
         with:
           pattern: jisu-webtoon-${{ needs.render.outputs.date }}-*
           path: output
           merge-multiple: true
       - name: Publish
+        if: steps.guard.outputs.go == 'true'
         run: python publish.py
         env:
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
