@@ -1,9 +1,9 @@
 {
   "date": "2026-12-24",
-  "batch_id": "20261224-silson",
-  "title": "실손보험, 청구 전에 알아둘 것",
-  "summary": "실손보험은 실제로 쓴 의료비를 기준으로 보장해요. 청구 전에 확인할 점을 정리했어요. 이해를 돕기 위한 가상 사례예요.",
-  "hashtags": "#실손보험 #실비보험 #의료비 #보험 #보험상담 #보험설계 #보험리모델링 #보험꿀팁 #보험정보 #보험점검 #보험문의",
+  "batch_id": "20261224-term-life",
+  "title": "정기보험과 종신보험, 무엇이 다를까",
+  "summary": "가족을 위한 사망보장도 기간에 따라 고르는 방법이 달라요. 이해를 돕기 위한 가상 사례예요.",
+  "hashtags": "#정기보험 #종신보험 #사망보장 #생명보험 #보험 #보험상담 #보험설계 #보험리모델링 #보험꿀팁 #보험정보 #보험점검 #보험문의",
   "cast": [
     "민지 - 30대 한국 여성 직장인, 단발머리, 연한 하늘색 니트",
     "설계사 - 40대 한국 남성 보험 상담사, 짧은 머리, 밝은 미소, 남색 재킷에 하늘색 넥타이"
@@ -11,45 +11,45 @@
   "scenes": [
     {
       "heading": "가상 사례 · 1",
-      "title": "병원비 영수증,\n실손으로 될까?",
-      "narration": "민지 씨는 병원 영수증을 보며 실손보험으로 받을 수 있을지 궁금했습니다.",
-      "image_prompt": "민지 씨가 집 식탁에서 병원 영수증을 들고 고개를 갸웃하는 모습"
+      "title": "가족을 위한\n보험이 필요할까?",
+      "narration": "민지 씨는 아이가 생기고 나서 가족을 위한 보장이 궁금해졌습니다.",
+      "image_prompt": "민지 씨가 거실 소파에서 아기 사진 액자를 보며 생각하는 모습"
     },
     {
       "heading": "가상 사례 · 2",
-      "title": "가입 시기마다\n조건이 달라요",
-      "narration": "실손보험은 가입한 시기에 따라 보장 조건이 다를 수 있습니다.",
-      "image_prompt": "민지 씨가 노트북 화면을 보며 서랍 속 보험 서류를 꺼내는 모습"
+      "title": "정기보험?\n종신보험?",
+      "narration": "알아보니 정기보험과 종신보험이 있어 무엇이 다른지 헷갈렸습니다.",
+      "image_prompt": "민지 씨가 노트북 화면을 보며 고개를 갸웃하는 모습"
     },
     {
       "heading": "체크 · 1",
-      "title": "내 실손\n가입 시기 확인",
-      "narration": "먼저 내 실손보험이 언제 가입한 상품인지 확인합니다.",
-      "image_prompt": "설계사가 서류를 펼쳐 보여주고 민지 씨가 고개를 끄덕이는 모습"
+      "title": "정기보험은\n정한 기간만",
+      "narration": "정기보험은 정해 둔 기간 동안 사망을 보장합니다.",
+      "image_prompt": "설계사가 손으로 기간을 나누는 동작을 하며 설명하는 모습"
     },
     {
       "heading": "체크 · 2",
-      "title": "본인 부담\n부분 확인",
-      "narration": "본인이 부담하는 부분이 있는지 약관에서 확인합니다.",
-      "image_prompt": "설계사가 서류의 한 부분을 손가락으로 짚으며 설명하는 모습"
+      "title": "종신보험은\n평생 보장",
+      "narration": "종신보험은 기간 없이 평생 사망을 보장합니다.",
+      "image_prompt": "설계사가 서류를 펼쳐 보여주고 민지 씨가 고개를 끄덕이는 모습"
     },
     {
       "heading": "체크 · 3",
-      "title": "청구 서류\n미리 챙기기",
-      "narration": "진료비 영수증과 세부 내역서를 함께 챙기면 청구가 편합니다.",
-      "image_prompt": "민지 씨가 병원 창구에서 서류 봉투를 받는 모습"
+      "title": "필요한 기간과\n형편에 맞게",
+      "narration": "보장이 꼭 필요한 기간과 보험료 부담을 함께 봅니다.",
+      "image_prompt": "민지 씨와 설계사가 테이블에서 서류를 함께 넘겨 보는 모습"
     },
     {
       "heading": "전화 상담",
-      "title": "실손 청구,\n전화로 물어보세요",
-      "narration": "실손보험 청구가 헷갈린다면 전화로 물어보세요.",
+      "title": "사망보장 고민,\n전화로 물어보세요",
+      "narration": "가족을 위한 보장이 고민된다면 전화로 물어보세요.",
       "image_prompt": "민지 씨가 밝은 표정으로 전화 통화를 하는 모습"
     }
   ],
   "images": [
-    "https://lh3.googleusercontent.com/gg/AATV_T6uwfh5DkQ_SkwIi9tU5VB6HTJ3dFtcUI85k71tkz5-t0WwIUdY4xccX6P3VELSISIZjWWrk9bvcnPYnhq9biKPgXUhIPvHcB2U4YGyoGihWVH8WswGIpDODRFNui3lVm4GbW9spiU-TYJPL2bvlfRUX8-dkdPyasIjLgb3NJvgJQNm02Sw",
-    "https://lh3.googleusercontent.com/gg/AATV_T5UFcIZOUFLkvl4WAE5oWzM-tCb5Uo3mfY63_YA-bfiLDj-Id4tHqYpDYRKyXE_N8zDheU3R0wZs_NSyr1DE-QzGjKhSYCM6PXOajqRCqXdQ_vO30wT3jewVBprFpDWnP583bmU4Ab6AcHKQ6EY5LiVstdtepO2cvq8OrUGeJWjAinpfHmx",
-    "https://lh3.googleusercontent.com/gg/AATV_T6wkfsx1ODGmnSSvThZtlm3qCa5Z7hDlTI7YzMhKZAUEcTuK_hTskzEQ7EP0if2o_ess6yL_Ax_KNIB_hL0vMLOIYVYx0ogDSzVHHvJlzbZi6L1rC8AQnmzwLsy8lYaqax76Lwj10sImhJ4Bhqs0oajllVVlciiL20OehwBtpYe6Ko1trvv"
+    "https://lh3.googleusercontent.com/gg/AATV_T4Ns5Q3E1_HHeOOAMuuIv6HIRRzgf6oHYbuE-YLgLf2uW3da29deU87_7HySAxy_DDDEzofzovdvJ18Wi-pCEOBFy6VVzQYlpMzNPl64JLarUeNcv6eTaflokMsuUOgmURcDOxW077XqDsP2UY0YG_fBd5uE64YX3ZYmggaCOVOPV5099E",
+    "https://lh3.googleusercontent.com/gg/AATV_T6TaZDtRH2sm_UzbPNlPHtSmwZ7KRIbawNbS6TwuF4sCgBl7d2ElA4RdSOPmemGf55DnnC5C1up7iqUFTPwUp3KsiZ9IPahepBFecBGF4v_kbGvI02Do8bPl0b1SoMQa9umJo8M9h_NZEaKS198k1cNjLjjXrYKo8bbrAfSgr5e4VU6cw9O",
+    "https://lh3.googleusercontent.com/gg/AATV_T55WOgsiL_7qasmJJnec-qyKKK4Un8AYTN8i6fyl_ZkoC8RGf_RVSUM5kPkLJFyy_qHhqG7WlDI_QI4ZDAv8JrRj3H4lTprwvOO3DT6z2LxWVxJQ8KK34HXpcvDV18rHTwiJnoL_cDFayeveAGMn-aenrsZd84rkou0hP3wtn19jlGMPvBq"
   ],
-  "gemini_share": "https://share.gemini.google/gCPWqVjCuYMf"
+  "gemini_share": "https://share.gemini.google/DMSAuBtOUJBf"
 }

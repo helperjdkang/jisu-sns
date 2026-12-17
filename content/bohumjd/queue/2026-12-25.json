@@ -1,9 +1,9 @@
 {
   "date": "2026-12-25",
-  "batch_id": "20261225-driver",
-  "title": "운전자보험, 자동차보험과 다른 점",
-  "summary": "자동차보험과 운전자보험은 보장하는 대상이 달라요. 이해를 돕기 위한 가상 사례예요.",
-  "hashtags": "#운전자보험 #자동차보험 #운전 #보험 #보험상담 #보험설계 #보험리모델링 #보험꿀팁 #보험정보 #보험점검 #보험문의",
+  "batch_id": "20261225-pension",
+  "title": "노후 준비, 연금보험 살펴볼 것",
+  "summary": "연금보험은 오래 유지해야 하는 상품이에요. 가입 전에 확인할 점을 정리했어요. 이해를 돕기 위한 가상 사례예요.",
+  "hashtags": "#연금보험 #노후준비 #생명보험 #은퇴준비 #보험 #보험상담 #보험설계 #보험리모델링 #보험꿀팁 #보험정보 #보험점검 #보험문의",
   "cast": [
     "정호 - 40대 한국 남성 회사원, 안경, 회색 스웨터",
     "설계사 - 40대 한국 남성 보험 상담사, 짧은 머리, 밝은 미소, 남색 재킷에 하늘색 넥타이"
@@ -11,45 +11,45 @@
   "scenes": [
     {
       "heading": "가상 사례 · 1",
-      "title": "자동차보험 있으니\n충분하겠지?",
-      "narration": "정호 씨는 자동차보험이 있으니 다른 건 필요 없다고 생각했습니다.",
-      "image_prompt": "정호 씨가 자동차 운전석에 앉아 안전벨트를 매며 웃는 모습"
+      "title": "은퇴 후 생활,\n괜찮을까?",
+      "narration": "정호 씨는 은퇴한 선배 이야기를 듣고 노후 준비가 걱정됐습니다.",
+      "image_prompt": "정호 씨가 회사 휴게실 창가에서 커피를 들고 생각에 잠긴 모습"
     },
     {
       "heading": "가상 사례 · 2",
-      "title": "보장 대상이\n다르다고?",
-      "narration": "지인에게 운전자보험 이야기를 듣고 차이가 궁금해졌습니다.",
-      "image_prompt": "정호 씨가 회사 휴게실에서 동료와 커피를 마시며 이야기하는 모습"
+      "title": "연금보험이\n뭔지 궁금",
+      "narration": "연금보험이라는 말은 들었지만 어떻게 다른지 잘 몰랐습니다.",
+      "image_prompt": "정호 씨가 집 책상에서 노트를 펴고 메모하는 모습"
     },
     {
       "heading": "체크 · 1",
-      "title": "자동차보험은\n상대방 피해 중심",
-      "narration": "자동차보험은 주로 사고 상대방의 피해를 보상합니다.",
-      "image_prompt": "설계사가 작은 장난감 자동차 두 대를 테이블 위에 놓고 설명하는 모습"
+      "title": "오래 유지할 수\n있는지 먼저",
+      "narration": "연금보험은 오래 유지해야 해서 꾸준히 낼 수 있는지 먼저 봅니다.",
+      "image_prompt": "설계사가 서류를 보여주며 차분히 설명하는 모습"
     },
     {
       "heading": "체크 · 2",
-      "title": "운전자보험은\n운전자 본인 비용",
-      "narration": "운전자보험은 사고 뒤 운전자 본인에게 생기는 비용을 대비합니다.",
-      "image_prompt": "설계사가 정호 씨 쪽을 가리키며 설명하고 정호 씨가 메모하는 모습"
+      "title": "중도 해지하면\n손해가 날 수 있어요",
+      "narration": "중간에 해지하면 돌려받는 돈이 낸 돈보다 적을 수 있습니다.",
+      "image_prompt": "설계사가 서류의 한 부분을 손가락으로 짚으며 진지하게 설명하는 모습"
     },
     {
       "heading": "체크 · 3",
-      "title": "중복 가입\n확인하기",
-      "narration": "이미 비슷한 보장이 있는지 먼저 확인합니다.",
-      "image_prompt": "정호 씨와 설계사가 서류 두 장을 나란히 놓고 비교하는 모습"
+      "title": "받는 방법도\n미리 확인",
+      "narration": "연금을 언제, 어떤 방식으로 받는지도 함께 확인합니다.",
+      "image_prompt": "정호 씨와 설계사가 테이블에 마주 앉아 이야기하는 모습"
     },
     {
       "heading": "전화 상담",
-      "title": "운전자보험,\n전화로 확인하세요",
-      "narration": "내 운전자보험 보장이 궁금하다면 전화로 물어보세요.",
-      "image_prompt": "정호 씨가 차 옆에 서서 안심한 표정으로 전화 통화를 하는 모습"
+      "title": "노후 준비,\n전화로 시작하세요",
+      "narration": "연금보험이 궁금하다면 전화로 물어보세요.",
+      "image_prompt": "정호 씨가 안심한 표정으로 전화 통화를 하는 모습"
     }
   ],
   "images": [
-    "https://lh3.googleusercontent.com/gg/AATV_T7_yx83staL78hT0sNHN5qiZTu6RUIwB4KWP5m-S5CjG1qE9qx38O6QfkoMilvCG0P8wsM1pep2jZCzB10wCECw957-fUMLiJigfn-r1zCAc_10gaTF5kDsJLphhMECPersuqSgsWwpYlHJlFOBSvXDasWiQqxiffbnQf97kxADV4z19Adp",
-    "https://lh3.googleusercontent.com/gg/AATV_T4zoxoi6YK5lKbUlDrtxCOXWIwqEANJ4VjD-_qp6eAGmIHv6-D1zRu6pZ11OEWfsB14Wf6gh0OOsVMY3YjMKGnMiSGCUS-MmrkU6V3oAC8AsUsApiwFp7wh1bEQ8E7EPRuOVSAWOvM6426dcz6wxwTnIPqQUF8L1hVnzX_byNCRii3K7JTr",
-    "https://lh3.googleusercontent.com/gg/AATV_T4F5cNzHDI7lUxYH3ffe1Wcqc23n-Rnwe9VfAYFCFsvSrh-Nj4-55ZeHwSmxCf51hHYZcJUcvFeZd_2GZWFHQCDQWlunkRc6iXWdR_NFxE9SzFSPQ-0pjA5CylA6sxc26UYaG0HJaejmSFu1Z2NG1Rr--BzmAORSXC09weXmyp8o-U4EUxL"
+    "https://lh3.googleusercontent.com/gg/AATV_T6hilXtZBofpUCnWzjWYhGRBpJdANsdBQEYYb2mpNNHR4PWv4yZnXBYUjp97I9dYww-9BCgVnYea121ooiuCQuTkqCw0IqQi1snL_C_pWzbp-IFt7QDvcReNtG-GtdeT_8znwc0_kyZF6rt9sFWQGgeUZHcpHoObiPspmGNL7E_soDhx9C3",
+    "https://lh3.googleusercontent.com/gg/AATV_T4v7Mzz0y5FvC5RX7rwLeut0Zv0bifzykZdg1Mr2rgtIrtlwGZgNobyI4WwT7s0WCzy0erlTmFfqAX0oKc9yvAUfhVpYnA0K6jgoPxVfAqRoqxaam9lQj_5TGZwNiMMnQFl2MzK4e-a5B9PwxrNBUOVG-06aceiECurc2jXoF5Gk7yODM1_",
+    "https://lh3.googleusercontent.com/gg/AATV_T7bJv_V740cC4Zwi23dJHlcmqmz1yxwQrd_etKxEsWw7FNOtwyJ9E1e2ZoW25VGxtJ-twm_MrqVhffs326IuZB23t5nyIa_poBjCFBu3KC2m94_epQYJRbVr_wOexTtgiPpCbQLRcbYcX1QvCYmTg6r1HJ6H6kzHF5VqL4l6JgwDrnSG2A"
   ],
-  "gemini_share": "https://share.gemini.google/gCPWqVjCuYMf"
+  "gemini_share": "https://share.gemini.google/DMSAuBtOUJBf"
 }
