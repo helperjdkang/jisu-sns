@@ -132,19 +132,24 @@ def post_instagram_login():
     if not url:
         raise ApiError('no public video URL (Instagram Login needs the GitHub Pages video URL)')
     wait_public(url)
-    uid = call('GET', f'{IG_GRAPH}/me', {'fields': 'user_id', 'access_token': tok})['user_id']
-    cid = call('POST', f'{IG_GRAPH}/{uid}/media', {'media_type': 'REELS', 'video_url': url,
+    base = IG_GRAPH
+    try:
+        uid = call('GET', f'{IG_GRAPH}/me', {'fields': 'user_id', 'access_token': tok})['user_id']
+    except ApiError:  # Unified-login (system user) tokens work on graph.facebook.com with the IG account id
+        base, uid = GRAPH, BRAND['instagram_id']
+        call('GET', f'{GRAPH}/{uid}', {'fields': 'id', 'access_token': tok})
+    cid = call('POST', f'{base}/{uid}/media', {'media_type': 'REELS', 'video_url': url,
                'caption': caption(), 'share_to_feed': 'true', 'access_token': tok})['id']
 
     def ready():
-        s = call('GET', f'{IG_GRAPH}/{cid}', {'fields': 'status_code', 'access_token': tok}).get('status_code')
+        s = call('GET', f'{base}/{cid}', {'fields': 'status_code', 'access_token': tok}).get('status_code')
         return {'FINISHED': 'done', 'ERROR': 'error', 'EXPIRED': 'error'}.get(s, 'wait')
     wait_until(ready, 'Instagram reel')
-    mid = call('POST', f'{IG_GRAPH}/{uid}/media_publish', {'creation_id': cid, 'access_token': tok})['id']
-    link = call('GET', f'{IG_GRAPH}/{mid}', {'fields': 'permalink', 'access_token': tok}).get('permalink')
+    mid = call('POST', f'{base}/{uid}/media_publish', {'creation_id': cid, 'access_token': tok})['id']
+    link = call('GET', f'{base}/{mid}', {'fields': 'permalink', 'access_token': tok}).get('permalink')
     out = {'id': mid, 'url': link}
     try:  # the reel is live; a failed comment must not make a retry post it twice
-        call('POST', f'{IG_GRAPH}/{mid}/comments', {'message': link_comment(), 'access_token': tok})
+        call('POST', f'{base}/{mid}/comments', {'message': link_comment(), 'access_token': tok})
     except ApiError as e:
         out['comment_error'] = str(e)
     return out
