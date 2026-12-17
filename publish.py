@@ -75,7 +75,7 @@ def caption():
     review = CONTENT.get('review_no', '')
     return (f"{CONTENT['title']}\n\n"
             f"{CONTENT.get('summary', BRAND['default_summary'])}\n\n"
-            f"☎ 전화 상담 {PHONE}\n\n{notice}\n{review}\n\n{tags}").replace('\n\n\n', '\n\n')
+            f"📞 보험 관련 상담 {PHONE}\n\n{notice}\n{review}\n\n{tags}").replace('\n\n\n', '\n\n')
 
 
 def link_comment():
@@ -84,7 +84,7 @@ def link_comment():
         lines.append(f"📌 자세히 보기: {CONTENT['detail_url']}")
     if KAKAO:
         lines.append(f"💬 카카오톡 상담: {KAKAO}")
-    lines.append(f"☎ {PHONE}" if BRAND['key'] == 'jisu' else f"☎ 전화 상담: {PHONE}")
+    lines.append(f"☎ {PHONE}" if BRAND['key'] == 'jisu' else f"📞 보험 관련 상담: {PHONE}")
     return '\n'.join(lines)
 
 
