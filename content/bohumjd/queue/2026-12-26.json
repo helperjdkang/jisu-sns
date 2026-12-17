@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-26",
+  "batch_id": "20261226-renewal",
+  "title": "갱신형과 비갱신형, 무엇이 다를까",
+  "summary": "보험료가 바뀌는지, 그대로인지에 따라 고르는 기준이 달라요. 이해를 돕기 위한 가상 사례예요.",
+  "hashtags": "#갱신형 #비갱신형 #보험료 #보험 #보험상담 #보험설계 #보험리모델링 #보험꿀팁 #보험정보 #보험점검 #보험문의",
+  "cast": [
+    "준서 - 20대 후반 한국 남성, 짧은 머리, 베이지색 후드티",
+    "설계사 - 40대 한국 남성 보험 상담사, 짧은 머리, 밝은 미소, 남색 재킷에 하늘색 넥타이"
+  ],
+  "scenes": [
+    {
+      "heading": "가상 사례 · 1",
+      "title": "비슷한 보장인데\n보험료가 달라요",
+      "narration": "준서 씨는 보장이 비슷한데 보험료가 다른 두 상품을 보고 고민했습니다.",
+      "image_prompt": "준서 씨가 카페에서 서류 두 장을 양손에 들고 비교하는 모습"
+    },
+    {
+      "heading": "가상 사례 · 2",
+      "title": "갱신형?\n비갱신형?",
+      "narration": "설명서에 적힌 갱신형, 비갱신형이라는 말이 낯설었습니다.",
+      "image_prompt": "준서 씨가 머리를 긁으며 서류를 들여다보는 모습"
+    },
+    {
+      "heading": "체크 · 1",
+      "title": "갱신형은\n보험료가 바뀔 수 있어요",
+      "narration": "갱신형은 정해진 시기마다 보험료가 다시 정해질 수 있습니다.",
+      "image_prompt": "설계사가 계단 모양으로 손을 움직이며 설명하는 모습"
+    },
+    {
+      "heading": "체크 · 2",
+      "title": "비갱신형은\n납입 기간 확인",
+      "narration": "비갱신형은 정해진 기간 동안 같은 보험료를 냅니다.",
+      "image_prompt": "설계사가 달력을 가리키며 설명하고 준서 씨가 메모하는 모습"
+    },
+    {
+      "heading": "체크 · 3",
+      "title": "내 상황에\n맞는 쪽으로",
+      "narration": "지금 형편과 앞으로의 계획을 함께 보고 정합니다.",
+      "image_prompt": "준서 씨와 설계사가 테이블에 마주 앉아 이야기하는 모습"
+    },
+    {
+      "heading": "전화 상담",
+      "title": "고르기 어렵다면\n전화 주세요",
+      "narration": "갱신형과 비갱신형 사이에서 고민된다면 전화로 물어보세요.",
+      "image_prompt": "준서 씨가 웃으며 전화 통화를 하는 모습"
+    }
+  ],
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T6wmV7u0Gqs12jKs_ltrZ-WmicI9fsMFGRltztJsUyn_OMdzVYbel7jl-Q5wYPNdDeeIfBa-ra6gXd_GkNUlNMA_sbTb5VAhOPr5yHd4hbMpxz0f2AN9Ilt2MGUfmdwFjV_8WA-HoUy6Lq8y5ZTA7o5cTgoglzSFKGhGAaQ9JphwQZtT0pJ",
+    "https://lh3.googleusercontent.com/gg/AATV_T6U9w17vIggoDr3APjVrZ7KrMeM8mwEB5jt3gfjbccAmlRiGJa7xUVzm-xus3IX5Nt-UhHDyqK2bN2YiEcxkibt1BKXpCOIhk3KYlm6760ZxDRzKqQXbVxI_DVyzF_34eRHEnkB6MXGeWyFmSEl4-2sxIFgmTsxFdIIHGbdSEBrLVTy4_8",
+    "https://lh3.googleusercontent.com/gg/AATV_T5MtkmvTD3_SQve9lFfBlGOsjmEtWDNgrzJcScQ1rxeoWKxHuXdyEY1eGKg6LkgX0djKQv5rKzM70r5mHE153earSIc7CccZP_1qJiEZ7QPU8wW6nWlKfwUeEgValJmY7SHIQWP_EVTTWxVlqF9szxPxLAunOynHEUcL7by8scjb_ttMhYV"
+  ],
+  "gemini_share": "https://share.gemini.google/gCPWqVjCuYMf"
+}

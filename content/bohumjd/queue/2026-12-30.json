@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-30",
+  "batch_id": "20261230-yearend",
+  "title": "한 해 마무리, 보험도 점검하세요",
+  "summary": "새해 전에 내 보험을 한 번 정리해 보세요. 이해를 돕기 위한 가상 사례예요.",
+  "hashtags": "#연말점검 #보험정리 #새해준비 #보험 #보험상담 #보험설계 #보험리모델링 #보험꿀팁 #보험정보 #보험점검 #보험문의",
+  "cast": [
+    "민지 - 30대 한국 여성 직장인, 단발머리, 연한 하늘색 니트",
+    "설계사 - 40대 한국 남성 보험 상담사, 짧은 머리, 밝은 미소, 남색 재킷에 하늘색 넥타이"
+  ],
+  "scenes": [
+    {
+      "heading": "가상 사례 · 1",
+      "title": "한 해를\n정리하다 보니",
+      "narration": "민지 씨는 연말에 가계부를 정리하다 보험도 궁금해졌습니다.",
+      "image_prompt": "민지 씨가 연말 분위기의 거실에서 가계부를 펼쳐 놓은 모습"
+    },
+    {
+      "heading": "가상 사례 · 2",
+      "title": "보험이\n몇 개였더라?",
+      "narration": "가입한 보험이 몇 개인지, 무엇을 보장하는지 헷갈렸습니다.",
+      "image_prompt": "민지 씨가 손가락을 꼽으며 생각하는 모습"
+    },
+    {
+      "heading": "체크 · 1",
+      "title": "가입한 보험\n목록 만들기",
+      "narration": "가입한 보험을 한 장에 정리합니다.",
+      "image_prompt": "민지 씨가 노트에 표를 그리며 정리하는 모습"
+    },
+    {
+      "heading": "체크 · 2",
+      "title": "바뀐 상황\n반영하기",
+      "narration": "이사, 이직, 가족 변화처럼 바뀐 상황이 있는지 봅니다.",
+      "image_prompt": "설계사가 민지 씨의 노트를 보며 설명하는 모습"
+    },
+    {
+      "heading": "체크 · 3",
+      "title": "새해 계획에\n맞추기",
+      "narration": "새해 계획과 형편에 맞는지 함께 살펴봅니다.",
+      "image_prompt": "민지 씨와 설계사가 웃으며 서류를 함께 보는 모습"
+    },
+    {
+      "heading": "전화 상담",
+      "title": "연말 보험 점검,\n전화로 시작하세요",
+      "narration": "새해 전에 내 보험이 궁금하다면 전화로 물어보세요.",
+      "image_prompt": "민지 씨가 창가에서 밝은 표정으로 전화 통화를 하는 모습"
+    }
+  ],
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T5Dwi3uHe-YzQUDIJE6sKK8nLqlKzGoPbGBLJBYxzOjskMOXzmHTzBdsxGM0gPObUNUM3XMctoZ1GdgSOJOOP8koGcP7VCZZd50dNjDAjOCREPvHkTI_Fu2nJfC5mnTpQ_X_j5PDvDToyRj2w7NOhL91gL98QXfjJ2wYftehb1EuNQDgVjU",
+    "https://lh3.googleusercontent.com/gg/AATV_T47Q5pcL-sylYnzN8x8j8N_Xs1LI3HwvAmSmtW2IkCfgvx5SvurRKIN8qcIToo9l2EnvA_bQErlGVrTajkP_58Ywq8SLG9o7qrx-hNSYRD3p4UTKvYqDsF9WII45Y5L6Qlf23_KkZ-vXsD_X5tp0iDAk8N_dBn8corbFR13PrAr7oYbTB_f",
+    "https://lh3.googleusercontent.com/gg/AATV_T5RCTvwUlHF00tsHycvZrJa_4-UfwC4CPVZVuYZT7JachMRUMdTtuOmY0IfxcVs1Zm02R3w0A2H-ZxDH8xmSs3xKx-F4pMZp2Gn7FNevCkNkX1SNc12wmeXwUgQOYQYGMR5dpos79ev229982Xt3Vjz2NyhwtKNpM8FV4K8Gppl0dMd5mfa"
+  ],
+  "gemini_share": "https://share.gemini.google/gCPWqVjCuYMf"
+}

@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-24",
+  "batch_id": "20261224-silson",
+  "title": "실손보험, 청구 전에 알아둘 것",
+  "summary": "실손보험은 실제로 쓴 의료비를 기준으로 보장해요. 청구 전에 확인할 점을 정리했어요. 이해를 돕기 위한 가상 사례예요.",
+  "hashtags": "#실손보험 #실비보험 #의료비 #보험 #보험상담 #보험설계 #보험리모델링 #보험꿀팁 #보험정보 #보험점검 #보험문의",
+  "cast": [
+    "민지 - 30대 한국 여성 직장인, 단발머리, 연한 하늘색 니트",
+    "설계사 - 40대 한국 남성 보험 상담사, 짧은 머리, 밝은 미소, 남색 재킷에 하늘색 넥타이"
+  ],
+  "scenes": [
+    {
+      "heading": "가상 사례 · 1",
+      "title": "병원비 영수증,\n실손으로 될까?",
+      "narration": "민지 씨는 병원 영수증을 보며 실손보험으로 받을 수 있을지 궁금했습니다.",
+      "image_prompt": "민지 씨가 집 식탁에서 병원 영수증을 들고 고개를 갸웃하는 모습"
+    },
+    {
+      "heading": "가상 사례 · 2",
+      "title": "가입 시기마다\n조건이 달라요",
+      "narration": "실손보험은 가입한 시기에 따라 보장 조건이 다를 수 있습니다.",
+      "image_prompt": "민지 씨가 노트북 화면을 보며 서랍 속 보험 서류를 꺼내는 모습"
+    },
+    {
+      "heading": "체크 · 1",
+      "title": "내 실손\n가입 시기 확인",
+      "narration": "먼저 내 실손보험이 언제 가입한 상품인지 확인합니다.",
+      "image_prompt": "설계사가 서류를 펼쳐 보여주고 민지 씨가 고개를 끄덕이는 모습"
+    },
+    {
+      "heading": "체크 · 2",
+      "title": "본인 부담\n부분 확인",
+      "narration": "본인이 부담하는 부분이 있는지 약관에서 확인합니다.",
+      "image_prompt": "설계사가 서류의 한 부분을 손가락으로 짚으며 설명하는 모습"
+    },
+    {
+      "heading": "체크 · 3",
+      "title": "청구 서류\n미리 챙기기",
+      "narration": "진료비 영수증과 세부 내역서를 함께 챙기면 청구가 편합니다.",
+      "image_prompt": "민지 씨가 병원 창구에서 서류 봉투를 받는 모습"
+    },
+    {
+      "heading": "전화 상담",
+      "title": "실손 청구,\n전화로 물어보세요",
+      "narration": "실손보험 청구가 헷갈린다면 전화로 물어보세요.",
+      "image_prompt": "민지 씨가 밝은 표정으로 전화 통화를 하는 모습"
+    }
+  ],
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T6uwfh5DkQ_SkwIi9tU5VB6HTJ3dFtcUI85k71tkz5-t0WwIUdY4xccX6P3VELSISIZjWWrk9bvcnPYnhq9biKPgXUhIPvHcB2U4YGyoGihWVH8WswGIpDODRFNui3lVm4GbW9spiU-TYJPL2bvlfRUX8-dkdPyasIjLgb3NJvgJQNm02Sw",
+    "https://lh3.googleusercontent.com/gg/AATV_T5UFcIZOUFLkvl4WAE5oWzM-tCb5Uo3mfY63_YA-bfiLDj-Id4tHqYpDYRKyXE_N8zDheU3R0wZs_NSyr1DE-QzGjKhSYCM6PXOajqRCqXdQ_vO30wT3jewVBprFpDWnP583bmU4Ab6AcHKQ6EY5LiVstdtepO2cvq8OrUGeJWjAinpfHmx",
+    "https://lh3.googleusercontent.com/gg/AATV_T6wkfsx1ODGmnSSvThZtlm3qCa5Z7hDlTI7YzMhKZAUEcTuK_hTskzEQ7EP0if2o_ess6yL_Ax_KNIB_hL0vMLOIYVYx0ogDSzVHHvJlzbZi6L1rC8AQnmzwLsy8lYaqax76Lwj10sImhJ4Bhqs0oajllVVlciiL20OehwBtpYe6Ko1trvv"
+  ],
+  "gemini_share": "https://share.gemini.google/gCPWqVjCuYMf"
+}

@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-27",
+  "batch_id": "20261227-child",
+  "title": "아이 보험, 가입 전 살펴볼 것",
+  "summary": "아이 보험은 보장 기간과 꼭 필요한 보장부터 봐야 해요. 이해를 돕기 위한 가상 사례예요.",
+  "hashtags": "#어린이보험 #태아보험 #자녀보험 #보험 #보험상담 #보험설계 #보험리모델링 #보험꿀팁 #보험정보 #보험점검 #보험문의",
+  "cast": [
+    "민지 - 30대 한국 여성 직장인, 단발머리, 연한 하늘색 니트",
+    "설계사 - 40대 한국 남성 보험 상담사, 짧은 머리, 밝은 미소, 남색 재킷에 하늘색 넥타이"
+  ],
+  "scenes": [
+    {
+      "heading": "가상 사례 · 1",
+      "title": "아이 보험,\n뭐부터 봐야 할까?",
+      "narration": "민지 씨는 아이 보험을 알아보다가 종류가 많아 막막했습니다.",
+      "image_prompt": "민지 씨가 소파에서 어린 아이를 안고 휴대폰을 보는 모습"
+    },
+    {
+      "heading": "가상 사례 · 2",
+      "title": "주변 추천이\n다 달라요",
+      "narration": "주변에서 권하는 보장이 저마다 달라 더 헷갈렸습니다.",
+      "image_prompt": "민지 씨가 놀이터 벤치에서 다른 엄마들과 이야기하는 모습"
+    },
+    {
+      "heading": "체크 · 1",
+      "title": "보장 기간\n확인하기",
+      "narration": "아이가 자란 뒤까지 보장되는지 기간을 확인합니다.",
+      "image_prompt": "설계사가 서류를 보여주며 설명하고 민지 씨가 아이와 함께 듣는 모습"
+    },
+    {
+      "heading": "체크 · 2",
+      "title": "자주 생기는\n일부터 대비",
+      "narration": "아이에게 자주 생길 수 있는 일부터 보장을 챙깁니다.",
+      "image_prompt": "아이가 장난감을 가지고 노는 옆에서 민지 씨가 메모하는 모습"
+    },
+    {
+      "heading": "체크 · 3",
+      "title": "보험료는\n오래 낼 수 있게",
+      "narration": "오래 유지할 수 있는 보험료인지 함께 봅니다.",
+      "image_prompt": "민지 씨와 설계사가 테이블에서 서류를 함께 넘겨 보는 모습"
+    },
+    {
+      "heading": "전화 상담",
+      "title": "아이 보험,\n전화로 상담하세요",
+      "narration": "아이 보험이 고민된다면 전화로 물어보세요.",
+      "image_prompt": "민지 씨가 아이를 옆에 두고 안심한 표정으로 전화 통화를 하는 모습"
+    }
+  ],
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T52OxOIQ3PaapbshW7FVBdWlZ1a-G-9Hzzbdhjp8UUK6og4gQh17ckijsIWIWeU7Cmb9n2u3wusKe1woiohXxYdOB71P6mUA4Hf3ZM96wMWzjUqPBM7Gkq0KSA7DoDlpgq07pJOFXWFQBiUFr0N_s77A30baX6hS30MWhruwRLE74l2ofgi",
+    "https://lh3.googleusercontent.com/gg/AATV_T66LoBi98sDLhgGmmn2Dfj3zqwCSN2mauUas1VMHsx7JMPFOonQ4coxjhVp8_HUBbgOCH7lNXBHPIOMMu5Efnb6RIoxweVZpdIIvn2qAkI998wZkiiufP0od_IKZQRkm05InwES-ILO45bobb925Cjfw0s0Q8_H6hIB6a3bezs5ffgrFQAY",
+    "https://lh3.googleusercontent.com/gg/AATV_T52BFgUd68t_tHSa6J3GA7O25AJQbjBtOcKxgb8LnBL1R5GcBdYWqkbtYJ1hgeNJiMOskvu9Tdbl5T8iuAUerMcpcdix8LAWj_3owZApGFO0SzQ7K9acBDO0jSg2C1RxCVqluzsb7lSeFr_JRYS8VTc5AA8UVfZ4aMu_5iySOgrVxj4pjQ"
+  ],
+  "gemini_share": "https://share.gemini.google/gCPWqVjCuYMf"
+}

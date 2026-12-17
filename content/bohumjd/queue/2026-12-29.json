@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-29",
+  "batch_id": "20261229-beneficiary",
+  "title": "보험 수익자, 누구로 돼 있나요?",
+  "summary": "보험금을 받는 사람이 누구로 지정돼 있는지 확인해 보세요. 이해를 돕기 위한 가상 사례예요.",
+  "hashtags": "#보험수익자 #종신보험 #가족보험 #보험 #보험상담 #보험설계 #보험리모델링 #보험꿀팁 #보험정보 #보험점검 #보험문의",
+  "cast": [
+    "준서 - 20대 후반 한국 남성, 짧은 머리, 베이지색 후드티",
+    "설계사 - 40대 한국 남성 보험 상담사, 짧은 머리, 밝은 미소, 남색 재킷에 하늘색 넥타이"
+  ],
+  "scenes": [
+    {
+      "heading": "가상 사례 · 1",
+      "title": "보험금은\n누가 받을까?",
+      "narration": "준서 씨는 결혼을 앞두고 자기 보험의 수익자가 궁금해졌습니다.",
+      "image_prompt": "준서 씨가 집에서 결혼 준비 체크리스트 노트를 보는 모습"
+    },
+    {
+      "heading": "가상 사례 · 2",
+      "title": "가입할 땐\n신경 못 썼다",
+      "narration": "가입할 때 수익자를 어떻게 정했는지 기억나지 않았습니다.",
+      "image_prompt": "준서 씨가 오래된 서류철을 뒤적이는 모습"
+    },
+    {
+      "heading": "체크 · 1",
+      "title": "수익자 지정\n확인하기",
+      "narration": "먼저 계약에 수익자가 누구로 돼 있는지 확인합니다.",
+      "image_prompt": "설계사가 서류의 한 칸을 가리키며 설명하는 모습"
+    },
+    {
+      "heading": "체크 · 2",
+      "title": "상황이 바뀌면\n변경 검토",
+      "narration": "결혼이나 출산처럼 가족이 바뀌면 수익자 변경을 생각해 봅니다.",
+      "image_prompt": "준서 씨와 예비 신부가 나란히 앉아 설계사의 설명을 듣는 모습"
+    },
+    {
+      "heading": "체크 · 3",
+      "title": "가족과\n함께 알아두기",
+      "narration": "가족도 어떤 보험이 있는지 알아두면 좋습니다.",
+      "image_prompt": "준서 씨가 예비 신부에게 서류를 보여주며 이야기하는 모습"
+    },
+    {
+      "heading": "전화 상담",
+      "title": "수익자 확인,\n전화로 도와드려요",
+      "narration": "내 보험 수익자가 궁금하다면 전화로 물어보세요.",
+      "image_prompt": "준서 씨가 웃으며 전화 통화를 하는 모습"
+    }
+  ],
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T5FoiE8J6yLP7VWlylnN6z1dpuwMUCSnmmmCGKPRl-USuZbQARhCHFV-tydgg9jOM1pECKK3yrUeAPzirFkljRNTU7hvOuOJIFNvooYQZCw_7rMeq_egNE722pQ25jnbx_Gm8AuQkZ4dsbPNkLXu8fbdBcmAvTnMgpiDiFCPCQY6J2HSU5V",
+    "https://lh3.googleusercontent.com/gg/AATV_T5QvMrmBsdZMlvY4pG76wa9IvK1VzCxD87jxscVWTftw2WRzpHxY6FDG4a4yhs7XPthI9Gzx19oi_waVdXIK_bo-WJJpF5qdcVhHfPmxVHtpMEsFfjY7f0NTmZfYAw8KgLqYye533uFQilVIQuPUiqiXtbODNH-Ym97NxTsM5Tv0hXifiE",
+    "https://lh3.googleusercontent.com/gg/AATV_T7GO9Ax1PtxV5JjbU5ePAgntZ5LpQ-Bm8EMRn3a6bMNKIhHvCKakYoXpzuiaDoxp4lwyZvOsBtBMAiyVst-SdZIOoAmaUFPEJRYYnXNJuN-e0l6xBqAHQj4qpww1En9uNj24Bx8jbXPSUBOqcqAPLPn2zCvZLv7n4JRoWeh8-udVGDj5MQ"
+  ],
+  "gemini_share": "https://share.gemini.google/gCPWqVjCuYMf"
+}

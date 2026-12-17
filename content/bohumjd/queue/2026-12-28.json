@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-28",
+  "batch_id": "20261228-switch",
+  "title": "보험 갈아타기 전, 꼭 확인하세요",
+  "summary": "기존 보험을 해지하고 새로 가입하면 손해가 생길 수 있어요. 이해를 돕기 위한 가상 사례예요.",
+  "hashtags": "#보험해지 #보험갈아타기 #해약환급금 #보험 #보험상담 #보험설계 #보험리모델링 #보험꿀팁 #보험정보 #보험점검 #보험문의",
+  "cast": [
+    "정호 - 40대 한국 남성 회사원, 안경, 회색 스웨터",
+    "설계사 - 40대 한국 남성 보험 상담사, 짧은 머리, 밝은 미소, 남색 재킷에 하늘색 넥타이"
+  ],
+  "scenes": [
+    {
+      "heading": "가상 사례 · 1",
+      "title": "새 보험이\n더 좋다던데",
+      "narration": "정호 씨는 새 보험이 더 좋다는 말에 기존 보험을 해지하려 했습니다.",
+      "image_prompt": "정호 씨가 사무실 책상에서 광고 전단을 보며 고민하는 모습"
+    },
+    {
+      "heading": "가상 사례 · 2",
+      "title": "해지하면\n어떻게 될까?",
+      "narration": "막상 해지하려니 무엇을 잃는지 잘 몰랐습니다.",
+      "image_prompt": "정호 씨가 보험 서류를 손에 들고 망설이는 모습"
+    },
+    {
+      "heading": "체크 · 1",
+      "title": "해약환급금\n먼저 확인",
+      "narration": "해지하면 돌려받는 돈이 낸 돈보다 적을 수 있습니다.",
+      "image_prompt": "설계사가 서류를 짚으며 진지하게 설명하는 모습"
+    },
+    {
+      "heading": "체크 · 2",
+      "title": "새로 가입하면\n조건이 달라져요",
+      "narration": "나이와 건강 상태에 따라 새 보험의 조건이 달라질 수 있습니다.",
+      "image_prompt": "설계사와 정호 씨가 서류 두 장을 나란히 놓고 비교하는 모습"
+    },
+    {
+      "heading": "체크 · 3",
+      "title": "새 보험 확정 뒤\n해지 판단",
+      "narration": "새 보험 가입이 확정된 뒤에 해지를 결정합니다.",
+      "image_prompt": "정호 씨가 고개를 끄덕이며 메모하는 모습"
+    },
+    {
+      "heading": "전화 상담",
+      "title": "갈아타기 전,\n전화로 먼저 물어보세요",
+      "narration": "보험을 바꾸기 전에 전화로 먼저 확인하세요.",
+      "image_prompt": "정호 씨가 안심한 표정으로 전화 통화를 하는 모습"
+    }
+  ],
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T5WWsZs1mKxq74bVKhdhVzG-AWOrN5gnN8mTxn3-xH8QoUp5-9IHhnqp3y2V9h48d11Ab2yfmDdBJKV22MTmSULMrv9QEq2dRNbHiVHKkCoP8EkV6j-qaOQLVWcAxOCAJTNRHHHAKKRKcYzYXV600BDQt5c6C8vRwILhRAc7DDAG0CUrAjU",
+    "https://lh3.googleusercontent.com/gg/AATV_T4DS7ex2eHxtxicpRxuwPwHZp6DZzcNhEYq_lsksrjs7wQVjrWCMJzuz4oUBAH-8nQfwZDVnGK3tEHsxTvL69kqujP19MWgKSvmR63pEHIjux7T0cq7KKUVYRzkr6etAl5tTU0CuDnZ7zD5gsaX_lCClFVWzrOBXGya6ot57dpy0YbASubH",
+    "https://lh3.googleusercontent.com/gg/AATV_T79JzFagWLxMkbwTlrwpdDsgZaI91XliIBA895VEPF0SGNNxmRMRoZ2XPxmLz6nU87ZqghYgdRPyn_5MpuNyYc-qln0LDXA0ZE3MxFzYqUtCsEpHM6_02kKIFRLM-XoKuqoDZuKky3lupHIrGe-fPgLsh_FR-bfszOsQxnyBJpah6Fxi8Q"
+  ],
+  "gemini_share": "https://share.gemini.google/gCPWqVjCuYMf"
+}
