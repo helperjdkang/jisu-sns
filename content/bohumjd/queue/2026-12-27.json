@@ -46,5 +46,10 @@
       "image_prompt": "준서 씨가 밝은 표정으로 전화를 거는 모습"
     }
   ],
-  "images": []
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T4A-3mSBcI9hE1A1FD4qxBg8mDycjXx62pEiAAK1_rFqIM6vbZdbh4RMLKcwFsacM3DbCqMgkRss8VTctB9tj3q0YA0FS6qLdfr0wJ-MLMjoYONyFjpADI3NMK_ozr-rUhx6vsxKbzyUZKctJ9uC1M4OVDnxdBf2W6eEb3Z3kzWld0_87s",
+    "https://lh3.googleusercontent.com/gg/AATV_T6eBCrEempTKq-VgBY14eCQQaZMdNObMIDX6GGZVNxYyHvfef9kAXAwq9BVVzOfA40xdLUMN8dgES1ukZw_0Qb3geI33NTeo1CF6WXAF6QCLSyugF9Rd1ELtEIELNeLaVGiOEQ22ZPhwQewKhKX5PbAC8PmcD2BEOSV4ZTSIWuSt3EmpMoI",
+    "https://lh3.googleusercontent.com/gg/AATV_T7-fkR9olNEP0b6ZQ94np1sZJsaheJ3PeVLSM_nGU5OkX4HXJzHPMi0djNrUGCynYMqnmv3mdg1U3MVfQB9LPoGqspi-Uqf71MTgM1je1p4jZJbxGKN-ZFrfWpZaWLkAKsWQlMZC3RMYBLgPBe4uaNKmzax4_x9rgHKpJPpxz31qoKm4rA"
+  ],
+  "gemini_share": "https://share.gemini.google/omm43Urgy8h6"
 }

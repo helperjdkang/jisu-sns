@@ -46,5 +46,10 @@
       "image_prompt": "설계사가 따뜻하게 웃으며 전화를 받는 모습"
     }
   ],
-  "images": []
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T6ax78aomZAKUG-NsN8uW8stRukssqzSwf441LSN-4Ozhk1j_I_hh0IvTt_UpWf6hP3HwyO_XKJ5NU_KqGZzH8SzhgWsKOMSMjc1OEBU5IU44ok4CBSvkH3MO_3Ws8_uuoZMBVC-F9mm7qEyfMAkPqkjtejXg1NyqRwl11achYH7wrf7-zW",
+    "https://lh3.googleusercontent.com/gg/AATV_T5c5I_YztLfVp7m4gRkL8gZBPW-LvsnwH0e0gOj76CXSjw2MDxcLJbZz7zV4PoGafEnQCEEKfly1CxQ6knzqX-94cp3d7Y_2V805-4uTvm5owd5PDoj6am2Nq-jIF_dxq1JyictZfEwVMKi0uf9P0KUSfL3TsgBd36tuz931_qAkvXejvyD",
+    "https://lh3.googleusercontent.com/gg/AATV_T6TeJ-J7o8Yj5I8QLrr7wpYUnPAqbDRQ_12vWYhaCjuNBrMiF6IHPpisaFypc7BfYZ1pY1tagF7k4hugZ969kxnjq6xLgdfpGUPsheJtuzBKBY0oIxiF8QcpyG6cI8UqEvanA3QJBzUOmdqY_QmYaPBmCN7Y00hk0hUca2ahlKoHxSxn8m7"
+  ],
+  "gemini_share": "https://share.gemini.google/omm43Urgy8h6"
 }

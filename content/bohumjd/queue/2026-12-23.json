@@ -46,5 +46,10 @@
       "image_prompt": "민지 씨가 안심한 표정으로 전화 통화를 하는 모습"
     }
   ],
-  "images": []
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T45k032s5zoE5DPOazs1o8YFxDYgzL7E5RufshQPOuXjNaKU5USRpLwJmuss_6rZUVa0B71RC9KZyhac6LVDCrPOzEo4ULcaWxH4gBVmLpV3nIU6yocNkShuBDafOiLqZNBPefNh3FPrRgAd-3BO58eDangioA2djOzEcSdzcCpND67DU8",
+    "https://lh3.googleusercontent.com/gg/AATV_T6NJZJ07dhl7mNtd-2eN7rfxvo3FRG4qaKVdTzwPOyYSE_SrK4SZ7IxGCvnPvJTGBkfsEI3Jsiem216sFaxniNQB1kHWrwrKQ7oVz1AaGukc5vcPzNIMA42qPFPSwAya-zR0GfN_sfzwT8vWkk_560oa7qLMn_7re6tWLOr9r9VarFT3qpS",
+    "https://lh3.googleusercontent.com/gg/AATV_T5TYMzhxSiIY2nb7t-Iz_ZPjDg6p0e_wokxD8HnZsrOFlCeeWcqeJkQsYPYD_Jt75KlDcxKtT3SHjnDse4mpmkZcptHVgTE2Y-LMhNZ-oCbGEzqDDwHThmh2KeEDxg9PfXFVWjc6vNlPPLRla11pom2MYRA-dzfh9Xoj_Utsmo_WzOG2WHI"
+  ],
+  "gemini_share": "https://share.gemini.google/omm43Urgy8h6"
 }

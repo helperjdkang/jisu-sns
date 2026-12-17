@@ -46,5 +46,10 @@
       "image_prompt": "설계사와 정호 씨가 악수하며 웃는 모습"
     }
   ],
-  "images": []
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T66tA6QvFGM3nDduE23cuHj9VYZJwjK_x7mGaKf06NIiZaE_hMqA9izSRwFXOPfeA6Lnwf0ps_zpe7CwMmLCOx5Nrts3HH97A262wsLT_MA4QA6scaghF__WtXVNiLd7PDah3SSLNMGx8LCgpxyeL9FChAENl42TXglZ6qyyUuepl5nIEye",
+    "https://lh3.googleusercontent.com/gg/AATV_T59AslZN9zfJHjUsUNxdS0LyNqk2qh2z8vd5H9tefo3WjXXnMbBpYbwT4vSTXRbKD2V0OeeSPnMfq8sODSHGD0zF1B_l0PJ9SU0dXqmNikm5toFSQlHjCjlMlerJDz33ZvAO7dWEl2ID94dPti2yX_c7yF2xLVU27qBa-Dp6GqjSu3qlWBd",
+    "https://lh3.googleusercontent.com/gg/AATV_T5Yc-86l8h9tJ9sjpyyo-syzywz-usl3olB6kJoPmdR2FwdfiTtZuByHdUQoc4fISrVFGD_jrPwe8A7c9cMU-4dg4NgiTGD4WRzziYceDEE_cpxtlUTXWRFYGTLVw4WX7T5iKbyfN1__aJLme7eQNfvsyIwIHo-ZfKVNca2b7ijlEQ_efxj"
+  ],
+  "gemini_share": "https://share.gemini.google/omm43Urgy8h6"
 }
