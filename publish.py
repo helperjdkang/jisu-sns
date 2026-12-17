@@ -16,11 +16,14 @@ from pathlib import Path
 
 GRAPH = 'https://graph.facebook.com/v21.0'
 THREADS = 'https://graph.threads.net/v1.0'
-PAGE_ID = '434527969745416'
-IG_ID = '17841472090064283'
-KAKAO = 'https://open.kakao.com/me/helperjd'
-PHONE = '0507-1333-4475'
-ADDRESS = '대전광역시 유성구 계룡로105번길 15, 403호'
+from brand import BRAND
+
+IG_GRAPH = 'https://graph.instagram.com/v21.0'   # Instagram Login (account without a Facebook Page)
+PAGE_ID = BRAND.get('facebook_page_id')
+IG_ID = BRAND.get('instagram_id')
+KAKAO = BRAND.get('kakao')
+PHONE = BRAND.get('phone')
+ADDRESS = BRAND.get('address')
 CONTENT = json.loads(Path('content/current.json').read_text())
 VIDEO = Path(os.environ.get('VIDEO_PATH', 'output/jisu-sample.mp4'))
 REPORT = {'batch_id': CONTENT.get('batch_id'), 'results': {}}
@@ -63,15 +66,26 @@ def page_token():
 def caption():
     if CONTENT.get('caption'):
         return CONTENT['caption']
-    tags = CONTENT.get('hashtags') or '#행정사 #대전행정사 #지수행정사사무소 #행정심판 #영업정지 #면허취소'
+    tags = CONTENT.get('hashtags') or BRAND['default_hashtags']
+    if BRAND['key'] == 'jisu':
+        return (f"{CONTENT['title']}\n\n"
+                f"{CONTENT.get('summary', BRAND['default_summary'])}\n\n"
+                f"{BRAND['name']} ☎ {PHONE}\n{ADDRESS}\n\n{tags}")
+    notice = '\n'.join(BRAND.get('notice') or [])
+    review = CONTENT.get('review_no', '')
     return (f"{CONTENT['title']}\n\n"
-            f"{CONTENT.get('summary', '이해를 돕기 위한 가상 사례로 핵심만 정리했어요.')}\n\n"
-            f"지수행정사사무소 ☎ {PHONE}\n{ADDRESS}\n\n{tags}")
+            f"{CONTENT.get('summary', BRAND['default_summary'])}\n\n"
+            f"☎ 전화 상담 {PHONE}\n\n{notice}\n{review}\n\n{tags}").replace('\n\n\n', '\n\n')
 
 
 def link_comment():
-    return (f"📌 자세히 보기: {CONTENT['detail_url']}\n"
-            f"💬 카카오톡 상담: {KAKAO}\n☎ {PHONE}")
+    lines = []
+    if CONTENT.get('detail_url'):
+        lines.append(f"📌 자세히 보기: {CONTENT['detail_url']}")
+    if KAKAO:
+        lines.append(f"💬 카카오톡 상담: {KAKAO}")
+    lines.append(f"☎ {PHONE}" if BRAND['key'] == 'jisu' else f"☎ 전화 상담: {PHONE}")
+    return '\n'.join(lines)
 
 
 def wait_until(check, what, tries=40, delay=15):
@@ -109,6 +123,42 @@ def post_facebook(tok):
     info = call('GET', f'{GRAPH}/{vid}', {'fields': 'permalink_url,source', 'access_token': tok})
     call('POST', f'{GRAPH}/{vid}/comments', {'message': link_comment(), 'access_token': tok})
     return {'id': vid, 'url': 'https://www.facebook.com' + info.get('permalink_url', ''), 'source': info.get('source')}
+
+
+def post_instagram_login():
+    """Instagram API with Instagram Login: no Facebook Page; only a public video_url works."""
+    tok = os.environ[BRAND['instagram_token_env']]
+    url = os.environ.get('PUBLIC_VIDEO_URL', '').strip()
+    if not url:
+        raise ApiError('no public video URL (Instagram Login needs the GitHub Pages video URL)')
+    wait_public(url)
+    uid = call('GET', f'{IG_GRAPH}/me', {'fields': 'user_id', 'access_token': tok})['user_id']
+    cid = call('POST', f'{IG_GRAPH}/{uid}/media', {'media_type': 'REELS', 'video_url': url,
+               'caption': caption(), 'share_to_feed': 'true', 'access_token': tok})['id']
+
+    def ready():
+        s = call('GET', f'{IG_GRAPH}/{cid}', {'fields': 'status_code', 'access_token': tok}).get('status_code')
+        return {'FINISHED': 'done', 'ERROR': 'error', 'EXPIRED': 'error'}.get(s, 'wait')
+    wait_until(ready, 'Instagram reel')
+    mid = call('POST', f'{IG_GRAPH}/{uid}/media_publish', {'creation_id': cid, 'access_token': tok})['id']
+    link = call('GET', f'{IG_GRAPH}/{mid}', {'fields': 'permalink', 'access_token': tok}).get('permalink')
+    out = {'id': mid, 'url': link}
+    try:  # the reel is live; a failed comment must not make a retry post it twice
+        call('POST', f'{IG_GRAPH}/{mid}/comments', {'message': link_comment(), 'access_token': tok})
+    except ApiError as e:
+        out['comment_error'] = str(e)
+    return out
+
+
+def wait_public(url):
+    for _ in range(20):  # wait until the Pages URL serves the file
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, method='HEAD'), timeout=30) as r:
+                if r.status == 200:
+                    return
+        except Exception:
+            pass
+        time.sleep(15)
 
 
 def post_instagram(tok):
@@ -172,7 +222,7 @@ def temp_public_url(path):
 
 
 def post_threads(video_url):
-    tok = os.environ['THREADS_TOKEN']
+    tok = os.environ[BRAND['threads_token_env']]
     uid = call('GET', f'{THREADS}/me', {'fields': 'id', 'access_token': tok})['id']
     text = caption()[:500]
     cid = call('POST', f'{THREADS}/{uid}/threads', {'media_type': 'VIDEO', 'video_url': video_url,
@@ -194,6 +244,16 @@ def post_threads(video_url):
 
 
 def dry_run():
+    if BRAND['instagram_api'] == 'instagram_login':
+        for env, url, fields in ((BRAND['instagram_token_env'], f'{IG_GRAPH}/me', 'user_id,username'),
+                                 (BRAND['threads_token_env'], f'{THREADS}/me', 'username')):
+            try:
+                print(env, ':', call('GET', url, {'fields': fields, 'access_token': os.environ.get(env, '')}).get('username'))
+            except ApiError as e:
+                print(env, ': FAIL', e)
+        print('Review no     :', CONTENT.get('review_no') or 'MISSING (will not publish)')
+        print('--- caption ---\n' + caption() + '\n--- first comment ---\n' + link_comment())
+        return
     tok = page_token()
     page = call('GET', f'{GRAPH}/{PAGE_ID}', {'fields': 'name', 'access_token': tok})
     ig = call('GET', f'{GRAPH}/{IG_ID}', {'fields': 'username', 'access_token': tok})
@@ -208,15 +268,23 @@ def dry_run():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true')
-    ap.add_argument('--only', default='facebook,instagram,threads')
+    ap.add_argument('--only', default=','.join(BRAND['channels']))
     a = ap.parse_args()
     if a.dry_run:
         return dry_run()
     if not VIDEO.exists():
         sys.exit(f'{VIDEO} not found')
-    only = (os.environ.get('PUBLISH_ONLY') or a.only).split(',')
-    tok = page_token()
-    for name, fn in (('facebook', lambda: post_facebook(tok)), ('instagram', lambda: post_instagram(tok))):
+    only = [c for c in (os.environ.get('PUBLISH_ONLY') or a.only).split(',') if c in BRAND['channels']]
+    if BRAND.get('require_review_no') and not CONTENT.get('review_no'):
+        sys.exit('not publishing: review_no (보험 광고 심의필 번호) is missing in this day\'s content')
+    if not PHONE:
+        sys.exit(f"not publishing: phone is empty in brands/{BRAND['key']}.json")
+    if BRAND['instagram_api'] == 'instagram_login':
+        fns = (('instagram', post_instagram_login),)
+    else:
+        tok = page_token()
+        fns = (('facebook', lambda: post_facebook(tok)), ('instagram', lambda: post_instagram(tok)))
+    for name, fn in fns:
         if name not in only:
             continue
         try:
@@ -231,14 +299,7 @@ def main():
             url = os.environ.get('THREADS_VIDEO_URL', '').strip()
             if not url:
                 raise ApiError('no public video URL (GitHub Pages is off: repository must be public with Pages enabled)')
-            for _ in range(20):  # wait until the Pages URL serves the file
-                try:
-                    with urllib.request.urlopen(urllib.request.Request(url, method='HEAD'), timeout=30) as r:
-                        if r.status == 200:
-                            break
-                except Exception:
-                    pass
-                time.sleep(15)
+            wait_public(url)
             REPORT['results']['threads'] = r = post_threads(url)
             print(f'OK  threads: {r.get("url")}')
         except Exception as e:

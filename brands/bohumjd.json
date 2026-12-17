@@ -1,0 +1,24 @@
+{
+  "key": "bohumjd",
+  "queue_dir": "content/bohumjd/queue",
+  "assets_dir": "assets/bohumjd/queue",
+  "published_dir": "content/bohumjd/published",
+  "video_name": "bohumjd-{date}.mp4",
+  "channels": ["instagram", "threads"],
+  "instagram_api": "instagram_login",
+  "instagram_token_env": "BOHUMJD_IG_TOKEN",
+  "threads_token_env": "BOHUMJD_THREADS_TOKEN",
+  "name": "신한라이프 보험 상담",
+  "badge": "상담",
+  "phone": "",
+  "kakao": "",
+  "address": "",
+  "header_note": "신한라이프 보험 이야기 · 가상 사례",
+  "default_summary": "이해를 돕기 위한 가상 사례예요. 내 보장은 전화 상담으로 확인해 보세요.",
+  "default_hashtags": "#신한라이프 #보험상담 #보장분석 #보험리모델링 #보험",
+  "notice": [
+    "보험계약 체결 전 상품설명서 및 약관을 반드시 읽어보시기 바랍니다.",
+    "보험상품 가입 시 보험료, 보장내용, 해약환급금 등을 꼭 확인하세요."
+  ],
+  "require_review_no": true
+}

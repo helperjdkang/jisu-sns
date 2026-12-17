@@ -1,6 +1,7 @@
 """Download each queued day's Gemini images and split every image into its top/bottom panel.
 
 content/queue/DATE.json -> assets/queue/DATE/p0.jpg .. p5.jpg  (+ preview.jpg contact sheet)
+(bohumjd: content/bohumjd/queue -> assets/bohumjd/queue)
 Images are 2 stacked panels separated by a light gutter; the gutter is found by scanning rows.
 """
 import io, json, sys, urllib.request
@@ -55,11 +56,14 @@ def split(im):
     return [trim_border(im.crop((0, 0, im.width, g0))), trim_border(im.crop((0, g1 + 1, im.width, h)))]
 
 def main(dates):
-    for f in sorted(Path('content/queue').glob('*.json')):
+    queues = [(Path('content/queue'), Path('assets/queue')), (Path('content/bohumjd/queue'), Path('assets/bohumjd/queue'))]
+    for f, assets in sorted((f, a) for q, a in queues for f in q.glob('*.json')):
         d = json.loads(f.read_text())
         if dates and d['date'] not in dates:
             continue
-        out = Path('assets/queue') / d['date']
+        if not d.get('images'):
+            print('no images yet', f); continue
+        out = assets / d['date']
         if (out / 'p5.jpg').exists() and not dates:
             print('skip', d['date']); continue
         out.mkdir(parents=True, exist_ok=True)

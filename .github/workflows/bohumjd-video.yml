@@ -1,0 +1,202 @@
+name: bohumjd insurance video
+on:
+  schedule:
+    # Lunchtime for the insurance account (KST); GitHub may run schedules late, so try several times.
+    - cron: '7 3 * * *'    # 12:07 KST
+    - cron: '23 3 * * *'   # 12:23 KST
+    - cron: '41 3 * * *'   # 12:41 KST
+    - cron: '7 4 * * *'    # 13:07 KST
+    - cron: '23 4 * * *'   # 13:23 KST
+    - cron: '41 4 * * *'   # 13:41 KST
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Queue date (YYYY-MM-DD, KST). Empty = today'
+        default: ''
+      publish:
+        description: 'Publish to bohumjd Instagram and Threads'
+        type: boolean
+        default: false
+      only:
+        description: 'Channels to publish (comma separated)'
+        default: 'instagram,threads'
+env:
+  BRAND: bohumjd
+  # If every lunchtime schedule was missed, a late schedule still posts today's content
+  # up to this hour (KST). Set to 8 to never post after the morning window.
+  LATE_POST_UNTIL_KST: '21'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: bohumjd-video-production
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 50
+    outputs:
+      found: ${{ steps.flags.outputs.work }}
+      date: ${{ steps.day.outputs.date }}
+      publish: ${{ steps.flags.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}   # latest commit, so a report pushed by an earlier run is seen
+      - name: Pick today's content
+        id: day
+        run: python3 select_day.py
+        env:
+          QUEUE_DATE: ${{ inputs.date }}
+      - name: Decide whether to publish
+        id: flags
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            h=$(TZ=Asia/Seoul date +%-H)
+            # Post between 12:00 and 13:59 KST; a late schedule still posts until LATE_POST_UNTIL_KST
+            if [ "$h" -ge 12 ] && [ "$h" -le 13 ]; then p=true
+            elif [ "$h" -ge 14 ] && [ "$h" -le "$LATE_POST_UNTIL_KST" ]; then p=true; echo "late schedule ($h h KST): lunchtime was missed, posting now"
+            else p=false; echo "schedule outside posting hours ($h h KST): not posting"; fi
+          else p="${{ inputs.publish }}"; fi
+          retry=false
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ inputs.only }}" ] && [ "${{ inputs.only }}" != "instagram,threads" ]; then retry=true; fi
+          if [ "${{ steps.day.outputs.found }}" != "true" ]; then p=false; fi
+          if [ "${{ steps.day.outputs.already_published }}" = "true" ] && [ "$retry" != "true" ]; then p=false; fi
+          echo "publish=$p" >> "$GITHUB_OUTPUT"; echo "publish=$p"
+          # Scheduled runs with nothing to post stop here instead of rendering again
+          work="${{ steps.day.outputs.found }}"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$p" != "true" ]; then work=false; fi
+          echo "work=$work" >> "$GITHUB_OUTPUT"; echo "work=$work"
+      - uses: actions/setup-python@v5
+        if: steps.flags.outputs.work == 'true'
+        with:
+          python-version: '3.10'
+          cache: pip
+          cache-dependency-path: .github/workflows/jisu-video.yml
+      - name: Install system packages
+        if: steps.flags.outputs.work == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-noto-cjk
+      - name: Install MeloTTS
+        if: steps.flags.outputs.work == 'true'
+        run: |
+          pip install pillow numpy
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install git+https://github.com/myshell-ai/MeloTTS.git
+          python -m unidic download
+      - name: Cache MeloTTS model
+        if: steps.flags.outputs.work == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: melotts-kr-v1
+      - name: Render webtoon with narration
+        if: steps.flags.outputs.work == 'true'
+        run: python render.py
+      - name: Check accounts (posts nothing)
+        if: steps.flags.outputs.work == 'true'
+        continue-on-error: true
+        run: python publish.py --dry-run
+        env:
+          BOHUMJD_IG_TOKEN: ${{ secrets.BOHUMJD_IG_TOKEN }}
+          BOHUMJD_THREADS_TOKEN: ${{ secrets.BOHUMJD_THREADS_TOKEN }}
+      - name: Prepare public video folder
+        if: steps.flags.outputs.work == 'true'
+        run: |
+          mkdir -p site/v
+          cp output/jisu-sample.mp4 "site/v/${{ steps.day.outputs.video_name }}"
+          echo "jisu-sns media" > site/index.html
+          # Pages is replaced as a whole on each deploy: keep today's video of the other account live too
+          for f in "${{ steps.day.outputs.date }}.mp4" "bohumjd-${{ steps.day.outputs.date }}.mp4"; do
+            [ -f "site/v/$f" ] || curl -sfL -o "site/v/$f" "https://helperjdkang.github.io/jisu-sns/v/$f" || rm -f "site/v/$f"
+          done
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.flags.outputs.work == 'true'
+        with:
+          path: site
+      - name: Save video and preview frames
+        if: always() && steps.flags.outputs.work == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bohumjd-video-${{ steps.day.outputs.date }}-${{ github.run_id }}
+          path: |
+            output/jisu-sample.mp4
+            output/card-*.png
+            output/manifest.json
+          retention-days: 14
+          if-no-files-found: warn
+
+  pages:
+    needs: render
+    if: needs.render.outputs.found == 'true'
+    runs-on: ubuntu-latest
+    continue-on-error: true   # Threads needs this public URL; Facebook/Instagram do not
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  publish:
+    needs: [render, pages]
+    if: always() && needs.render.outputs.publish == 'true'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - name: Pick today's content
+        id: day
+        run: python3 select_day.py
+        env:
+          QUEUE_DATE: ${{ needs.render.outputs.date }}
+      - name: Stop if another run already posted today
+        id: guard
+        run: |
+          go=true
+          if [ "${{ steps.day.outputs.already_published }}" = "true" ]; then
+            only="${{ inputs.only }}"
+            if [ "${{ github.event_name }}" != "workflow_dispatch" ] || [ -z "$only" ] || [ "$only" = "instagram,threads" ]; then
+              go=false; echo "already posted for ${{ needs.render.outputs.date }}: skipping"
+            fi
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        if: steps.guard.outputs.go == 'true'
+        with:
+          pattern: bohumjd-video-${{ needs.render.outputs.date }}-*
+          path: output
+          merge-multiple: true
+      - name: Publish
+        if: steps.guard.outputs.go == 'true'
+        run: python publish.py
+        env:
+          BOHUMJD_IG_TOKEN: ${{ secrets.BOHUMJD_IG_TOKEN }}
+          BOHUMJD_THREADS_TOKEN: ${{ secrets.BOHUMJD_THREADS_TOKEN }}
+          PUBLISH_ONLY: ${{ inputs.only || 'instagram,threads' }}
+          PUBLIC_VIDEO_URL: ${{ needs.pages.outputs.url && format('{0}v/bohumjd-{1}.mp4', needs.pages.outputs.url, needs.render.outputs.date) || '' }}
+          THREADS_VIDEO_URL: ${{ needs.pages.outputs.url && format('{0}v/bohumjd-{1}.mp4', needs.pages.outputs.url, needs.render.outputs.date) || '' }}
+      - name: Record result
+        if: always()
+        run: |
+          mkdir -p content/bohumjd/published
+          [ -f output/publish-report.json ] || exit 0
+          python3 - "content/bohumjd/published/${{ needs.render.outputs.date }}.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          dst = Path(sys.argv[1]); new = json.loads(Path('output/publish-report.json').read_text())
+          old = json.loads(dst.read_text()) if dst.exists() else {'results': {}}
+          old.setdefault('results', {}).update(new.get('results', {}))
+          old['batch_id'] = new.get('batch_id') or old.get('batch_id')
+          dst.write_text(json.dumps(old, ensure_ascii=False, indent=2) + '\n')
+          PY
+          git config user.name "jisu-sns bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add content/bohumjd/published
+          git checkout -- content/current.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "bohumjd publish report ${{ needs.render.outputs.date }}" && git pull --rebase && git push)

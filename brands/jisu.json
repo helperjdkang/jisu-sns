@@ -1,0 +1,22 @@
+{
+  "key": "jisu",
+  "queue_dir": "content/queue",
+  "assets_dir": "assets/queue",
+  "published_dir": "content/published",
+  "video_name": "{date}.mp4",
+  "channels": ["facebook", "instagram", "threads"],
+  "instagram_api": "facebook_page",
+  "instagram_id": "17841472090064283",
+  "facebook_page_id": "434527969745416",
+  "threads_token_env": "THREADS_TOKEN",
+  "name": "지수행정사사무소",
+  "badge": "지수",
+  "phone": "0507-1333-4475",
+  "kakao": "https://open.kakao.com/me/helperjd",
+  "address": "대전광역시 유성구 계룡로105번길 15, 403호",
+  "header_note": "이해를 돕기 위한 가상 사례",
+  "default_summary": "이해를 돕기 위한 가상 사례로 핵심만 정리했어요.",
+  "default_hashtags": "#행정사 #대전행정사 #지수행정사사무소 #행정심판 #영업정지 #면허취소",
+  "notice": [],
+  "require_review_no": false
+}

@@ -15,6 +15,7 @@ from xml.sax.saxutils import escape
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 import base64
 import io
+from brand import BRAND
 
 OUT = Path('output')
 CONTENT = json.loads(Path('content/current.json').read_text())
@@ -59,7 +60,7 @@ def card(i, heading, title, narration):
     d = ImageDraw.Draw(overlay)
     d.rectangle((0,0,1080,230), fill=(12,25,40,210))
     d.text((65,68), heading, font=font(48), fill='white')
-    d.text((65,145), '이해를 돕기 위한 가상 사례', font=font(28), fill='#ead8b6')
+    d.text((65,145), CONTENT.get('header_note') or BRAND['header_note'], font=font(28), fill='#ead8b6')
     d.rounded_rectangle((50,1150,1030,1345), radius=30, fill=(255,255,255,238))
     d.multiline_text((540,1247), title, font=font(54), fill='#10263d', spacing=16, anchor='mm', align='center')
     d.rectangle((0,1370,1080,1920), fill=(12,25,40,225))
@@ -75,12 +76,20 @@ def card(i, heading, title, narration):
     if line:
         lines.append(line)
     d.multiline_text((75,1410), '\n'.join(lines), font=font(40), fill='white', spacing=17)
-    d.text((75,1660), '지수행정사사무소', font=font(38), fill='#e1be83')
-    d.text((75,1720), '0507-1333-4475', font=font(45), fill='white')
+    d.text((75,1660), BRAND['name'], font=font(38), fill='#e1be83')
+    d.text((75,1720), ('☎ 전화 상담 ' if BRAND['key'] != 'jisu' else '') + BRAND['phone'], font=font(45), fill='white')
     d.rounded_rectangle((830,1675,965,1755), radius=18, fill='#e1be83')
-    d.text((851,1685), '지수', font=font(42), fill='#10263d')
-    if i == len(CARDS)-1:
-        d.text((75,1790), '대전광역시 유성구 계룡로105번길 15, 403호', font=font(28), fill='white')
+    if BRAND['key'] == 'jisu':
+        d.text((851,1685), BRAND['badge'], font=font(42), fill='#10263d')
+    else:
+        d.text((897,1715), BRAND['badge'], font=font(42), fill='#10263d', anchor='mm')
+    if i == len(CARDS)-1 and BRAND.get('address'):
+        d.text((75,1790), BRAND['address'], font=font(28), fill='white')
+    # insurance ads: required notices on the last card, review number on every card
+    if i == len(CARDS)-1 and BRAND.get('notice'):
+        d.multiline_text((75,1790), '\n'.join(BRAND['notice']), font=font(24), fill='#d9dee5', spacing=8)
+    if CONTENT.get('review_no'):
+        d.text((1005,1890), CONTENT['review_no'], font=font(22), fill='#b8c2cc', anchor='rs')
     Image.alpha_composite(im.convert('RGBA'), overlay).convert('RGB').save(OUT/f'card-{i}.png')
 
 
@@ -144,7 +153,7 @@ def main():
     seconds_total = duration(OUT / 'joined.mp4')
     bgm, bgm_title = pick_track()
     mix_music(OUT / 'joined.mp4', bgm, OUT / 'jisu-sample.mp4', seconds_total)
-    (OUT / 'manifest.json').write_text(json.dumps({'sample_only': False, 'batch_id': CONTENT['batch_id'], 'detail_url': CONTENT['detail_url'], 'voice': 'MeloTTS-KR', 'has_narration': not args.visual_only, 'bgm': bgm_title, 'seconds': duration(OUT / 'jisu-sample.mp4'), 'cards': CARDS}, ensure_ascii=False, indent=2))
+    (OUT / 'manifest.json').write_text(json.dumps({'sample_only': False, 'batch_id': CONTENT['batch_id'], 'detail_url': CONTENT.get('detail_url'), 'voice': 'MeloTTS-KR', 'has_narration': not args.visual_only, 'bgm': bgm_title, 'seconds': duration(OUT / 'jisu-sample.mp4'), 'cards': CARDS}, ensure_ascii=False, indent=2))
     print('Rendered jisu-sample.mp4; no social post was created.')
 
 if __name__ == '__main__':

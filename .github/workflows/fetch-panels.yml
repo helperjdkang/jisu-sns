@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'content/queue/**'
+      - 'content/bohumjd/queue/**'
 permissions:
   contents: write
 concurrency:
@@ -19,5 +20,5 @@ jobs:
         run: |
           git config user.name "jisu-sns bot"
           git config user.email "actions@users.noreply.github.com"
-          git add assets/queue
+          git add assets/queue assets/bohumjd
           git diff --cached --quiet || (git commit -m "Add Gemini panels for queued days" && git pull --rebase && git push)
