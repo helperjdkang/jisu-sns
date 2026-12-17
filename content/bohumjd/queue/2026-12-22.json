@@ -1,55 +1,55 @@
 {
-  "date": "2026-12-22",
-  "batch_id": "20261222-coverage-check",
-  "title": "오래된 보험, 지금 보장이 맞을까요?",
-  "summary": "가입한 지 오래된 보험은 지금 생활에 맞는지 한 번 점검해 보세요. 이해를 돕기 위한 가상 사례예요.",
-  "hashtags": "#보장분석 #보험점검 #보험 #보험상담 #보험설계 #보험리모델링 #보험꿀팁 #보험정보 #보험문의",
+  "date": "2026-12-27",
+  "batch_id": "20261227-first-insurance",
+  "title": "사회초년생 첫 보험, 이것부터",
+  "summary": "첫 보험은 꼭 필요한 보장부터 부담 없는 보험료로 시작해 보세요. 이해를 돕기 위한 가상 사례예요.",
+  "hashtags": "#사회초년생 #첫보험 #보험 #보험상담 #보험설계 #보험리모델링 #보험꿀팁 #보험정보 #보험문의",
   "cast": [
-    "정호 - 50대 한국 남성 가장, 희끗한 머리, 회색 카디건",
+    "준서 - 20대 한국 남성 사회초년생, 짧은 머리, 흰 셔츠",
     "설계사 - 40대 한국 남성 보험 상담사, 짧은 머리, 밝은 미소, 남색 재킷에 하늘색 넥타이"
   ],
   "scenes": [
     {
       "heading": "가상 사례 · 1",
-      "title": "10년 전 든 보험,\n그대로 괜찮을까?",
-      "narration": "정호 씨는 십 년 전에 든 보험 증권을 오랜만에 꺼내 봤습니다.",
-      "image_prompt": "거실 소파에서 정호 씨가 오래된 서류 봉투를 열어 보는 모습"
+      "title": "첫 월급,\n보험도 들어야 할까?",
+      "narration": "첫 월급을 받은 준서 씨는 보험을 들어야 할지 고민입니다.",
+      "image_prompt": "원룸 책상에서 준서 씨가 월급 명세서를 보며 고민하는 모습"
     },
     {
       "heading": "가상 사례 · 2",
-      "title": "무엇이 보장되는지\n기억이 안 난다",
-      "narration": "막상 어떤 경우에 얼마가 보장되는지 정확히 기억나지 않았습니다.",
-      "image_prompt": "정호 씨가 서류를 들고 고개를 갸웃하는 모습"
+      "title": "추천이 너무\n많아서 헷갈린다",
+      "narration": "주변에서 이것저것 권해서 오히려 더 헷갈렸습니다.",
+      "image_prompt": "준서 씨 주위로 말풍선 여러 개가 떠 있는 모습, 말풍선 안은 비어 있음"
     },
     {
       "heading": "체크 · 1",
-      "title": "보장 내용을\n한 장에 정리",
-      "narration": "가입한 보험의 보장 항목과 기간을 한 장에 정리해 봅니다.",
-      "image_prompt": "상담 테이블에서 설계사가 표를 그리며 설명하는 모습"
+      "title": "이미 있는\n보장 확인",
+      "narration": "부모님이 들어 둔 보험이 있는지부터 확인합니다.",
+      "image_prompt": "준서 씨가 부모님과 통화하며 메모하는 모습"
     },
     {
       "heading": "체크 · 2",
-      "title": "겹치는 보장,\n빠진 보장 찾기",
-      "narration": "겹치는 부분과 비어 있는 부분을 나눠 보면 필요한 점이 보입니다.",
-      "image_prompt": "설계사와 정호 씨가 서류를 두 묶음으로 나누는 모습"
+      "title": "꼭 필요한\n보장부터",
+      "narration": "실제로 걱정되는 위험부터 순서를 정해 봅니다.",
+      "image_prompt": "설계사가 메모지에 순서를 적으며 설명하는 모습"
     },
     {
       "heading": "체크 · 3",
-      "title": "지금 형편에\n맞는 보험료인지",
-      "narration": "보험료가 지금 생활비에 부담되지 않는지도 함께 확인합니다.",
-      "image_prompt": "정호 씨가 가계부를 펴고 고개를 끄덕이는 모습"
+      "title": "보험료는\n부담 없이",
+      "narration": "오래 유지할 수 있는 보험료 수준인지 함께 따져 봅니다.",
+      "image_prompt": "준서 씨가 고개를 끄덕이며 웃는 모습"
     },
     {
       "heading": "전화 상담",
-      "title": "내 보장,\n전화로 확인하세요",
-      "narration": "가입 내용이 궁금하다면 전화 상담으로 편하게 확인해 보세요.",
-      "image_prompt": "설계사가 밝게 웃으며 전화를 받는 모습"
+      "title": "첫 보험 고민,\n전화로 시작하세요",
+      "narration": "첫 보험이 고민이라면 전화 상담으로 편하게 물어보세요.",
+      "image_prompt": "준서 씨가 밝은 표정으로 전화를 거는 모습"
     }
   ],
   "images": [
-    "https://lh3.googleusercontent.com/gg/AATV_T7hk10U9kB73uAHGnKX3ALjMjr68U9iEZHjuIJG8FBDaDro5y3TQSbLOln5s81NEV44UoENIJUuh2We8hnHev4tlXel4dLhm3U9mJO1foXiIsugfVmBX5KDJzEjs7lh1a_dYgGdanMtYUowdZO34iJLdO0CMJG0cxALHB5_OuOsLssd_vuh",
-    "https://lh3.googleusercontent.com/gg/AATV_T7h3lEDsNIEnp-L8TEFk-E1CCFTl2pXC_a118KKb89Yub_sAQjnzIQLuDKgsaV4wPwINDtviqRYIcyzzkJik9IpoxKbxtc90IjKGV_62-Zx27nFZhSNpgkpXv3Sa915YZTu1DV--oIyivq_qYe9nYjGCLqhdTU5wzInoCXohCdsK41KxvA",
-    "https://lh3.googleusercontent.com/gg/AATV_T4Hxf8DMSCuFNax1eslUQDOE7_pzvBzhaqzpla_OIIWzx3FmDhGqLiQ-fDvaowspLOMT5BJ2L_v3d2-gBFdpTlOIGO2t4hXx9Zc3IVALGN4yASpkQ-GZ_APQ9c4ZJbcvDBUSQDaLU6pBOc1uVZoN1SLTjHI7-XSznVExMpWPkFY3OrGR116"
+    "https://lh3.googleusercontent.com/gg/AATV_T4A-3mSBcI9hE1A1FD4qxBg8mDycjXx62pEiAAK1_rFqIM6vbZdbh4RMLKcwFsacM3DbCqMgkRss8VTctB9tj3q0YA0FS6qLdfr0wJ-MLMjoYONyFjpADI3NMK_ozr-rUhx6vsxKbzyUZKctJ9uC1M4OVDnxdBf2W6eEb3Z3kzWld0_87s",
+    "https://lh3.googleusercontent.com/gg/AATV_T6eBCrEempTKq-VgBY14eCQQaZMdNObMIDX6GGZVNxYyHvfef9kAXAwq9BVVzOfA40xdLUMN8dgES1ukZw_0Qb3geI33NTeo1CF6WXAF6QCLSyugF9Rd1ELtEIELNeLaVGiOEQ22ZPhwQewKhKX5PbAC8PmcD2BEOSV4ZTSIWuSt3EmpMoI",
+    "https://lh3.googleusercontent.com/gg/AATV_T7-fkR9olNEP0b6ZQ94np1sZJsaheJ3PeVLSM_nGU5OkX4HXJzHPMi0djNrUGCynYMqnmv3mdg1U3MVfQB9LPoGqspi-Uqf71MTgM1je1p4jZJbxGKN-ZFrfWpZaWLkAKsWQlMZC3RMYBLgPBe4uaNKmzax4_x9rgHKpJPpxz31qoKm4rA"
   ],
   "gemini_share": "https://share.gemini.google/omm43Urgy8h6"
 }
