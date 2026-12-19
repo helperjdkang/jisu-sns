@@ -1,20 +1,6 @@
 name: Jisu webtoon video
 on:
-  schedule:
-    # GitHub runs schedules late or drops them when busy (12/14-16 ran 12+ hours late),
-    # so try many times through the morning at off-peak minutes. Only the first run
-    # that gets through posts; the rest see today's report and stop before rendering.
-    - cron: '3 21 * * *'   # 06:03 KST
-    - cron: '17 21 * * *'  # 06:17 KST
-    - cron: '33 21 * * *'  # 06:33 KST
-    - cron: '47 21 * * *'  # 06:47 KST
-    - cron: '3 22 * * *'   # 07:03 KST
-    - cron: '17 22 * * *'  # 07:17 KST
-    - cron: '33 22 * * *'  # 07:33 KST
-    - cron: '47 22 * * *'  # 07:47 KST
-    - cron: '3 23 * * *'   # 08:03 KST
-    - cron: '17 23 * * *'  # 08:17 KST
-    - cron: '33 23 * * *'  # 08:33 KST
+  # No schedule: the daily 12:27 KST Claude task starts this workflow together with bohumjd.
   workflow_dispatch:
     inputs:
       date:
