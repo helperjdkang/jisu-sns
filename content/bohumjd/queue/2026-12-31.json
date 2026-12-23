@@ -45,5 +45,11 @@
       "narration": "내 보험이 유지되고 있는지 궁금하다면 전화로 물어보세요.",
       "image_prompt": "준서가 밝은 표정으로 전화 통화를 하는 모습"
     }
-  ]
+  ],
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T79yZP1ke7lR-xbmtfC34KzXYW2poVugNqU_Nj_s1_t_MI3-PxVYWqXJzZyr5r-FB0bu7uAPvgC45xFNe5K8g_H1VZCqhzSB0WIoHzzXl-rLAZwJZAQlTnO-x6_JUza6zSC66iFnDf2H1vCKYugOogLnAzZ7j1z9URJpElp5fYWuuGor5u7",
+    "https://lh3.googleusercontent.com/gg/AATV_T73wWD2u_6Zk_jnkWixLSLx0e_rvsF6KOzyCMyqKQIzN4jofnlB7JG4oHyTgJp-XGQC0uQhL9EXft68V_Tmgj_RpY_teKzB6dEH0LEG-ibF1-ifJ7d7Nsb3WwOQKEa5Y7B6d31iBvww8ax-c8ICFcq2TW_9DwNLtqyIrAlF75HWhfLyDeug",
+    "https://lh3.googleusercontent.com/gg/AATV_T4w1knOjP0uB7mrVwF9Guew1kMVfYSOiXSsVzf5XRLT9vhF71WN_SatwOU_Nwf77UjFu_D6ZTcBXxGDOxaFBS5IFylldi5zMeZco3TjROWmbB4IxeirWLr-yH8vvuScozJE4kEz3xmgNnbPtuzk9P6Vprpa0YnmFIq_-qrkRtdMPIFbumk"
+  ],
+  "gemini_share": "https://share.gemini.google/OPJBiBnpH2hB"
 }

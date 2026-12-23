@@ -45,5 +45,11 @@
       "narration": "언제까지 내고 언제까지 보장되는지 궁금하다면 전화로 물어보세요.",
       "image_prompt": "정호가 창가에 서서 편안하게 전화 통화를 하는 모습"
     }
-  ]
+  ],
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T6OYinJrBSQgb4mNa7nK4hfSMoE07aaICsu6f63I8w7s1gE_Iv-4sle3mTjVW3oP8AJ1kN1tkK0p4NhQSGEitZpam_0EqBA6OjChgg1RjHS5JxxXz3HVY0b4bUYpGlVdbhDvwyBLEqXKI5_q5F8jAsOu77-_zEQXv4xcO4EFiZCV33f6IY",
+    "https://lh3.googleusercontent.com/gg/AATV_T6AQbfS0KAKSluxe71ns5XAd79yf-mAUnrb3qn05YZK1xlMSB-38D-HkIDr5qcwnNS0XYq2TIlASKmtKPlOrxu64AbqrjxU2DtEBUC8p313RaVsl611XBVw5ZTB9jHhNS-yfKUC-avCjWktUOvGs_wsUkRG5lrBzJH0xvRi5VWBax7OjqZW",
+    "https://lh3.googleusercontent.com/gg/AATV_T6EORmEYQKbcieNUjfd0KAYAHUZTehdcHxhEpq-6Z3DUaZusFiowpfdeQtbmPBB37rLkQfurOSdcYPtjugaqP820zzKigmhOPKgiM5xRULWWYgOdzGS6BG0kzBbIzWq9nPYwB3Ge4HJpiI0UL5piHc2UuICAmDG6Uo74I8rCrD3dIMNLIc"
+  ],
+  "gemini_share": "https://share.gemini.google/OPJBiBnpH2hB"
 }

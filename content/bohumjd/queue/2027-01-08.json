@@ -45,5 +45,11 @@
       "narration": "내 보험이 어디까지 보장하는지 궁금하다면 전화로 물어보세요.",
       "image_prompt": "정호가 따뜻한 거실에서 전화 통화를 하는 모습"
     }
-  ]
+  ],
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T47pXiDPVpn23iTEtnrg9hnbNZNJfIz03E9IFqMPig7CSgiJHZ3G73Co2kL-hdyKMn5npf_ZlNd36nGDfPVnslgEFRHgFkizY_x5uwgqNrhOKUuHifIfqjlZESHC0bcuiVtHNJMPlsaQl1hAAsEHpZncfNam2_FuH-FEGCU_glMEnTOLa3T",
+    "https://lh3.googleusercontent.com/gg/AATV_T4eyHI8QDn3RFtUu36nL-AqsPuJToOVdK4UYn_jipXuMdSJ8DXeOqcnn3aohpv4btlwoII0eB5XJp1lnSVj18moLouw4WgXSm1obOkRW7mAj1EynC_CEJxMbHqEHsNQTv4rb3jQ2kKwMda0NnJ9PxPA37kvMWLm0TQ0xHnjrkOEUAfoyoDZ",
+    "https://lh3.googleusercontent.com/gg/AATV_T7jO6T8m3uoYKLrnreWdKDgM2SIvVLlRf-tkQDtXey7LEzBPAUjdoybDlseP6KEEXzH_RrA8vfmsriM5fYelkdHcMW4I5Xc7O8TntRFKHHKz0OiOxHKuZ7jBDCcBUW_7JhmjpNhZL4XDVEMJeRpPbxEJfaUHgrc-2UayqAzmKbXzwF4zeo"
+  ],
+  "gemini_share": "https://share.gemini.google/OPJBiBnpH2hB"
 }

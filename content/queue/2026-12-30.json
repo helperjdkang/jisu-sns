@@ -47,5 +47,11 @@
       "image_prompt": "준호 씨가 헬멧을 옆에 두고 행정사와 마주 앉아 이야기하는 모습"
     }
   ],
-  "detail_title": "배달기사 음주운전 면허취소｜배달앱 정산·운행수단·소득자료"
+  "detail_title": "배달기사 음주운전 면허취소｜배달앱 정산·운행수단·소득자료",
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T54vK7iNoxOsoG4TBtfqBTDBKWfEL1eaN6UN0pME4LpF-75Bw4UeNnKm98eQHS_G96aaN4dOOMP9C_wV9d6Y-3Fc309lnuXXpSd_tQkukzrpi7BZTCtwUBmvvAZNk6tFOoK0RYzDcdkPmlXDbYnn1Tjp2qMukNL8A_scVBYGGripL1HxWSn",
+    "https://lh3.googleusercontent.com/gg/AATV_T6-gYNrtPxII6pec9R_raidR9ocIwaxyOJbqEX-QBK6PFSIohOmDlydPDNyLUqw1RRfDioSRAhwKPqq43sksOBBhq9PsglgAh8hxmGIbqMhqLE26e8wz-4uKDWQKewahg8LG8yOJNjeddV_SZULf1n-qEvYGyDdTJ332YJRwq-h1VaGlCxt",
+    "https://lh3.googleusercontent.com/gg/AATV_T6ijV32BIgg5IDnMO8BJUrfu-nEubefdC484ARecTdVC8B2NXe_87F9lCaFfT-X7D17iQOeHnfN5gm4jar8r_VWfb5kiPByUOQwbfiTvi7ENaLKBvBBZTO1Okkf-THaNJwIO5_gcxuAd1KToOourgr9ZpfJ59JvTw6cEVK7oygnzYfQHMJy"
+  ],
+  "gemini_share": "https://share.gemini.google/OPJBiBnpH2hB"
 }

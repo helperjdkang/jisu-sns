@@ -45,5 +45,11 @@
       "narration": "내 보험이 어떤 목적의 상품인지 궁금하다면 전화로 물어보세요.",
       "image_prompt": "민지가 소파에서 웃으며 전화 통화를 하는 모습"
     }
-  ]
+  ],
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T6kdGr7h_kgk6E98Zwb9SDeF6ytFSQvRMTDhEg7Oy6Mh8Y-CkieeuGIu2XJbQDl6tc_1XxHcJXxkoJwDlwMv4wT9gIAKtd9UPR2_S6bAXsmGsfFqdgt5-j976-TlQfNaiMdipblOJ65SoZX9GmJQj5tVibnupywSmUmyTxN5Z2f4XGvhg",
+    "https://lh3.googleusercontent.com/gg/AATV_T6dw935JtNHHjBtJbVW-89-0qXc5osVIxWDAhsKznYBAKANyczUALmwW2WZOjueKk15bU8gq2NB66hhjWXEk_k3K5XljZb5g0LpxS_wEIq_9-AEYj5pUzGq16_HZUCl54U3dW5zC4XhulLkC2XMOES651kDcOaZ8LaFe11KHHmtUbF3BkHC",
+    "https://lh3.googleusercontent.com/gg/AATV_T5rS2aQQOfwLJIq5HbUBbldfQz6vAMgHh82HttnLNveCIj5wu5vwsDEoHPTeQ4R0V_2lwCs9XBAl1UTjuThfzr9_BwOFpzX6h3PQKQJXLMg9t1okZ36WnMb-va84qULiNd79-dn1l-kJrQJIQJXd6_KMemZSDNaGHp8UT6QfbhkceQoiQq2"
+  ],
+  "gemini_share": "https://share.gemini.google/OPJBiBnpH2hB"
 }

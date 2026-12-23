@@ -45,5 +45,11 @@
       "narration": "가입한 내용이 마음에 걸린다면 기간이 지나기 전에 전화로 물어보세요.",
       "image_prompt": "준서가 카페에서 안심한 표정으로 전화 통화를 하는 모습"
     }
-  ]
+  ],
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T5ZkAGE4az-JsYtAkcraIZzrDpw4JbUULAfQenTf5mdugrTmvJYOMTPrYn8J2tYZ_WCC-22w1nmr_Ek7-IA-ZNKjs2XhnduNJ_Xyc0uGsdSCMtuQixgVe-8GiMY36USwXEB6XZ63gQ7nsr488fDiKDTXt5OGA7uiZrt6QXJi06vggtIhFqH",
+    "https://lh3.googleusercontent.com/gg/AATV_T4552fPuau0tQNR3V_GSr_otAXD784dCRbypFTHSJjgQ2dBbplPxzVhTkwzzZPD2VnRAHkPdoWvIokf4TIxmnZBfgXURNtNoaSpQtLAPHPOMYxqfgI19zM0A1pBoUJVthuU1vKhaYxY1JSB7P-RTFg-d_F6HcdNCEUWksDdQ6CtWuB0f_o",
+    "https://lh3.googleusercontent.com/gg/AATV_T7oESvjH4UOQB-YulF9F0aIIzdWu02CDbVjbDKEfgGIKBvMK5fyvulbaA2Jw8ct-7beOkzkNKHqn0lgGQXWS8Lu_VyqRl2vBGHbQLx5wJYuO9gQn5Iavo6Cht-p3bE9m-O66xb9OOTsa9T33BZX_JlHA0-Lj14Qx00TfJZyXWNGfSM1k0kq"
+  ],
+  "gemini_share": "https://share.gemini.google/OPJBiBnpH2hB"
 }

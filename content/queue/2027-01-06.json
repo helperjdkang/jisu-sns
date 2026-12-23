@@ -47,5 +47,11 @@
       "image_prompt": "선우 씨가 카메라 가방을 메고 버스에 오르는 모습"
     }
   ],
-  "detail_title": "운전면허 취소처분 통지서 받은 뒤｜날짜·근거·준비서류 확인"
+  "detail_title": "운전면허 취소처분 통지서 받은 뒤｜날짜·근거·준비서류 확인",
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T5kiImTovFiaiwOIAdTNwQ6KxFR0gl7oPJEGeJmAwz4Sx2PJcfhjCR1ReUUoLBedL364Q1GkoJou8mXCv7FeV5G4Y7y7ufUaTAB7lOXW7EBml2OQKOnESq9lTUBd8sJ1hfbjhMmqzG88k0qx_xJnJZCSZ6qBQH3NdAZMwHPUdO2GIqkO9hk",
+    "https://lh3.googleusercontent.com/gg/AATV_T5Czos18SyLX2iM5OWtcWs__zbR7GaBe1kPaxRr0tcCoRjKbIRDIcEo3zTXU79c0MMhZm1ziZaAPqmHfxW5k8F6n6tL2QB3lNqScn2x-QSW-T6KMthcmW9mXgn37E3Uk1PH0pgDDgIElOSj6iEqSeQbfzr3r48Hf3OKux_-SPzzW8wh54n6",
+    "https://lh3.googleusercontent.com/gg/AATV_T4WgUS-MsAqyT2W_iYE7fZotaYVTdYMKCHrfDqqzxHOZy6nRqzBxHHL8S5QsaKFHVIVR3oJc9XpdVoolMl8qckoWLDYwCkbgZmVrEz-zqKohmX5dD5s8VyYyZyve8MJqn7r5h6sIJNkXjqUZz5JMiCbb2CfYwYBbHNePCzoJbAiDLoatnA"
+  ],
+  "gemini_share": "https://share.gemini.google/OPJBiBnpH2hB"
 }

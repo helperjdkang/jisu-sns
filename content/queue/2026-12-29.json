@@ -47,5 +47,11 @@
       "image_prompt": "나연 대표가 행정사 사무실에서 달력을 보며 전화 통화를 하는 모습"
     }
   ],
-  "detail_title": "인허가 반려·불허 통지 후 먼저 확보할 기록"
+  "detail_title": "인허가 반려·불허 통지 후 먼저 확보할 기록",
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T6FsIE462Vt5L-sfer7ObcAHCeklL8Al9iynok8bxX6sy6iUAEwxafd1OOWEVVDEtwyVkLZxlxkuOtuzH3mYbFIhQI_s5W3-0RW2cpCIxTRDGwVOrci5i9mpKnX0Y9Z1o03IprsKvZk5odwOT7XGrHFW6dFOSKS6YmOUkcKbs9oJvVY-Ynm",
+    "https://lh3.googleusercontent.com/gg/AATV_T4jG-xiZVd06p4WKtfg0MbknX8zFV0JkvrQyfBc4TJ8LNV_f-ww1oVDn1PJ9qIuJ8LkZIZwdx1G54n9QVKaeMGdTt9jX6ymsXlcu5v28t7vKPI6oMaqDnGgybxjWjvU-YXNkAJNgVQRusawK81XsDsrwLTiMUEnKrN8sW9SfMGM0gnUPnI",
+    "https://lh3.googleusercontent.com/gg/AATV_T5UnJ7_p_C_XFqeWC1ThHrRWe4G2xurz-7vogSKZ5jtXSKao1ptDWFIuozNZOdS5u8fSiZcPIofFMaJLr2EIm4HwmnaYrwEAjtvlC10CDlSOZiwpchXrBukOmjhn6STcpcEL_-L69Namcn7zgFuWw82_AW-vmMsgtaqWuuA-eVZ2DBPvIeT"
+  ],
+  "gemini_share": "https://share.gemini.google/OPJBiBnpH2hB"
 }

@@ -45,5 +45,11 @@
       "narration": "어떤 특약이 필요한지 헷갈린다면 전화로 물어보세요.",
       "image_prompt": "준서가 정리된 책상 앞에서 웃으며 전화 통화를 하는 모습"
     }
-  ]
+  ],
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T7nV8AzXD40WqEYtoKSDf15Io4k5DTCLJ6CRZglhwp-A8p7K5kx6Ecq30kU2k8xicFxGeOhiNoHTC7qsKq7XcmkjWo1WjK2vQZaZ7Hg_Vg8VS_Ee3VtZwb8ViJXMTr4zcOhTkV4E53rwu0Cl1Q3_qL1Objm-wAJxu-OYGVohb115iCNPWw",
+    "https://lh3.googleusercontent.com/gg/AATV_T5DZ6SkPcQvxdpeEG8iZYgAizRvR4dKII1fPffXL0qQx-D_nFewp1iMkM-DpZ28qJnoqFwwuoXaBCGfeH1ZdGAd9pYwS-xaiFc9R950bwU4pKNjtLc9SLnOTgzeglCPLIXjVtfInsmmbE-glYT85hls0mgfdkfzW3pajQBNR7ZoeWSeae-Q",
+    "https://lh3.googleusercontent.com/gg/AATV_T6RjWFzz41nF-zSaDg-Fpgn4-4egitP04zmAMdF_lAwyxtKb6X7mHmsIBh6hghveRSwcnXOK8rLd_HT6tuQTOMOVF4z1ouAj-fxGHUo1RaBs0qiujPIYJLyLnc-7XsgChsKKp3pez7FGIqvgx29Lp20QmX0Rb-pJzcdKEyorseEDyw9Op_d"
+  ],
+  "gemini_share": "https://share.gemini.google/OPJBiBnpH2hB"
 }

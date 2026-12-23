@@ -45,5 +45,11 @@
       "narration": "오래된 보험이 어떤 내용인지 궁금하다면 전화로 물어보세요.",
       "image_prompt": "민지가 정리된 방에서 밝게 전화 통화를 하는 모습"
     }
-  ]
+  ],
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T6O5rGoNFPlQFYdNujNxpNDuaJyKd-GxMOgpSmicfSKwHWq8yAv_8GTxCMaK6ITVyRnnmm8EgEiNpXbxDaQqc6GnhhcZ3cI_JIi_XzlUZnjcMoWjhH8WHpSo4SvMCSgoOR2XExxqR6h0CnYbsS4UrvKVxf_3BP-_zD761LJF9ssn1ovuUMh",
+    "https://lh3.googleusercontent.com/gg/AATV_T5jCYeoNU4HAJ2Ug1EJ8yKXAwofQm_p7glpJkMq_ZT6k0XlE4cGBRxefU8bm80pVYpH0moa9zZP85dhn6JAo3Go2sInx3JaoPBaqDHkJbEL3kQeaG8-EDPIi4cKR5Nbxm7icW3QmQ4L_nxkRaYAJ7A1akCt3h0WrxCXPLnKxaAlj6heufq-",
+    "https://lh3.googleusercontent.com/gg/AATV_T7W0RgZbGrexaLniUyMjkP_lTpGSXMla__DYYMGrRUsPjARayvjZp3kzhq0ItUdT8Zcq_0dQRiR36YHcfkXs8u2qMbh1VGuxGUFzPhBcyLJQokoZbfwC0EuWiFjLoz9SPMjEH_yysT6NyjIsmvIsqwxqjmExM7YcNgtYDW961EsoqfRhFRu"
+  ],
+  "gemini_share": "https://share.gemini.google/OPJBiBnpH2hB"
 }

@@ -47,5 +47,11 @@
       "image_prompt": "다은 대표가 행정사와 카페 도면을 함께 보며 웃는 모습"
     }
   ],
-  "detail_title": "카페 휴게음식점·일반음식점 구분 상담"
+  "detail_title": "카페 휴게음식점·일반음식점 구분 상담",
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T7cd7qMw7UQIwPXKCF5cSCrEo2cnXMH9HCRMrrsvYq5RyYbisaGmaCv3botZiZSPulDKPYx0p7j-Wy_YU3sHAVb5RCuzMT7kbu1fmWfQcqAKTND0vXVMOCWv0qfh0eXRFTis9o6fsQRAQDXfhbjAbqG4OVBr2NYz_C_FEqPTjuNTrAFJexy",
+    "https://lh3.googleusercontent.com/gg/AATV_T5jplRHznLlFiwX0VBbttsKG7qyMuKCLa_eTzmvUTyui2yFLh_Qf7fpUER7GHt0ydi9xHNZLZ74v9H4Ow60o_Pr2GAIPnKvq_Bl4FAWw7jVWjs8xq7n5WW9KSvJjqp-ynDs-z93Xtpht50Jilbc-enaTLl7HfSQLht3dP4AmgShnhdj-88",
+    "https://lh3.googleusercontent.com/gg/AATV_T6q5Slg-86B-JhG8beywO3Xr-zC51dLTvwGl5gowuzvI3U9SZ-78ZQAhWO9x0_Qst6ZTOejb7sojq0jGaPfEXkeoBU9Wiq0PMGxYVfFQUxjykx-CUksC_zRxCu1jFxkWfEefHpKXToedXOMeIuqn9sK_5kvMqDcwGtg7WGrTNJ3nT6QcJl7"
+  ],
+  "gemini_share": "https://share.gemini.google/OPJBiBnpH2hB"
 }

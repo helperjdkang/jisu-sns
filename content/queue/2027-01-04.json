@@ -47,5 +47,11 @@
       "image_prompt": "병철 씨가 행정사에게 서류를 건네며 솔직하게 이야기하는 모습"
     }
   ],
-  "detail_title": "10년 전 음주운전도 2회차인가요?｜5년·10년 재범 기준 구별"
+  "detail_title": "10년 전 음주운전도 2회차인가요?｜5년·10년 재범 기준 구별",
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T6m0O45GjQEB0cIL6qSnWb2ktK0OIqC-LmZTYdWgHHXJSbRP4_uYqh9RWoxG_oratyzOVmjU6snxNtqOnmStW2TBQTZ8R-TG-b5pquTs0n3_4I2qiEqY-xJWE7ml_XUrBycd3ZmMMqP08psyrhGBt3QAKhv8_F87IHmAGmIhxYLCsoJrZ82",
+    "https://lh3.googleusercontent.com/gg/AATV_T5joH7AV4DQohZ0fodLzK1Vvll9-4cuV6hEAtP0TrVTSlpP4X0YUqQd7iNt4lxWPm8nrWwyS6MzRt2-HGDGsXyo_leSYPP0AVf0jurg2APLfQGauBkbym-6R8Nw691YwMspr-IhyIAuIGowJMwf29Jx843ViIxrtdSDYuB7Bv1Bi0VgtYE",
+    "https://lh3.googleusercontent.com/gg/AATV_T4_IhCFWSk9AA7YzL8l3lzsSPTZ64WjclxFbEyY8F3YoU6TmTymM6ZZ_TPB0RF14hMPYV50sVeQ3fB6AgpIIlUHSitqR6f2x7EV0TEWwgXV1-Z9l-UufAWLvP-MKdJmZX-NP45J7J5NQSu-4RGnqXvK1CqjyvbPxbxUxYtSEyJ3ve8jCy9w"
+  ],
+  "gemini_share": "https://share.gemini.google/OPJBiBnpH2hB"
 }

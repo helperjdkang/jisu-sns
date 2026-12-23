@@ -47,5 +47,11 @@
       "image_prompt": "순자 사장님이 홀가분한 표정으로 가게 셔터를 내리는 모습"
     }
   ],
-  "detail_title": "영업 폐업·이전·승계의 행정서류 구분"
+  "detail_title": "영업 폐업·이전·승계의 행정서류 구분",
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T71AgijCb8Fzau0p7OW-LaS7BqkUhDNBZBCfV3aN0aNh2iduEdmy9p7f4oyxU9vY8UnfGRMeqU6bV5Erq9VIip-7_pKwEq0iP5j0Y5YlwFL2G7Cpwjq-bY3LMV8mrABRGQ9WjFwqNvvqb67lSvU7x1D0daO0qwOhHomVGSfQr6qG6KL4eOS",
+    "https://lh3.googleusercontent.com/gg/AATV_T7ZDhKhNm8DkCnceIBGOtTRqDHkMHdNtf3ZULy8JoMF_ICaYWvI8gcOaX-Q5-ECt8nq3qDfzX0wZ0Z-XyCtUU2hGznB7XLjs4JlUtl1HoduH7NVxRwU-EjBdUsHamxd-eo7Pr72w9kDuQwt0erHesKQ36mIXU3axY59okAFvbXkP5sadYPy",
+    "https://lh3.googleusercontent.com/gg/AATV_T5hqO2bZP4Ik5Im_ho7vXMloi1x2Z8W5jlTHyT0-qSkKXxEvmzM5Bjbhkhbzs4Vb4g2yvJIN0TpQToS_L9-jyc_0iIvjsZgdvlb_i63AAF4GIN1eSx2fExRNRCJIqUu4rPArnajjw-sJm6OVIzjb6LchvV9WSMX01mSyNkusjGu09Qbx1Cr"
+  ],
+  "gemini_share": "https://share.gemini.google/OPJBiBnpH2hB"
 }

@@ -45,5 +45,11 @@
       "narration": "보험료가 부담된다면 해지하기 전에 전화로 먼저 물어보세요.",
       "image_prompt": "민지가 식탁에서 안심한 표정으로 전화 통화를 하는 모습"
     }
-  ]
+  ],
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T7zxYcU-Yzp4i8w-8MTbkrj-1uEYwvoXGkrHpnLfCvf6LOVBqDWw-daUhfM3wZNdUkNwFJK5e_jpbOTp_2_ALaX0TbkNTWMJVQ1yE-GfaZglPyD_iPCCmOFcgkW4QxtEXw8og8xcRV4CnDgIt1106KeafS3_dNIrXhzi_MWsdlPVhwfIm78",
+    "https://lh3.googleusercontent.com/gg/AATV_T6nZwB1oK2RLfQmgaZv8EOGfUOSFDoYXuXvnQa4KhbptSh8u_QQLEnq2tgavux1AHLqQUf478U5d_Fb-8s5aWcA1umiFZlA-_cuATeeMb3Sb15tkW_FefcR3kw-eRQ0CsD1SZRf1buVRG8yJAX0eJ3XFJ83_9dQDJxos9YbeF52oy5UNkeG",
+    "https://lh3.googleusercontent.com/gg/AATV_T4Ctn4OXt9r8GlV0RQRuAeMxMlB18W45FH2fSJ1HN6bWEV5FhpAzt-I-lH7q4JKS6n3qJKxgx1SBZen9e4BHKG93wGdOIRCJ7BorLJVz_BEupesddra0-QbZNqmfTa_2o0IDa2r0SRfo_ETSQFPLQOAff7_KW-vkRtq4hO9xlNj3dTuaJOI"
+  ],
+  "gemini_share": "https://share.gemini.google/OPJBiBnpH2hB"
 }

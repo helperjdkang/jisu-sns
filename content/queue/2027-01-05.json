@@ -47,5 +47,11 @@
       "image_prompt": "형석 대표가 국밥집 앞에서 앞치마를 두르고 활짝 웃는 모습"
     }
   ],
-  "detail_title": "식품·외식업 일반음식점 영업신고: 계약 전 시설·서류 확인"
+  "detail_title": "식품·외식업 일반음식점 영업신고: 계약 전 시설·서류 확인",
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T6JdipzmgM_UppkVkeBim47NKCKUPBAg92QaYLhDC586os7nxIT3CfYb-oxivKMv0urvG3AOphYrnHfoHExnypqPuUHYE6ZqgtVfb_gbLWDBsa73ab59rBLxse2dcGvqUSbF9SVif1kBFYtZSP1066JCsS1ZUZdwRkvTCld7yiTx7nHKr4e",
+    "https://lh3.googleusercontent.com/gg/AATV_T5j8DRC6BvmCdhgoY9AmikSz3prTfJ3QMsRRLwMo6Wn4gLUQFYg6ME0mhhCuS5vdTrcKgojyWeTIKYAuabcG13DwwAus-dxhA6abfvIrBTQ1-5rnmx-wUGAP4FczpqdsREowEd3vvWMckVnBbDLGETsL_KKhaEoNOqCYAtucx__W5Tfhio",
+    "https://lh3.googleusercontent.com/gg/AATV_T4lPMROMzLpWKxjDkOCgNkqyFF42khU7AeUY6jBJvzQ84bvGSNpjWzdev0LJMc_Yt1oJ_WKip-0FPnr2cKLPLGgab0WXjnSyIlk0jllLULq-MseGUwiaGrdmZru5oN2uTTNxxFggtdxhJRW1zFKqZyPCYWotVf4qvr2xGtUxY15Z435j5jZ"
+  ],
+  "gemini_share": "https://share.gemini.google/OPJBiBnpH2hB"
 }

@@ -45,5 +45,11 @@
       "narration": "해지와 대출 사이에서 고민된다면 전화로 먼저 확인하세요.",
       "image_prompt": "정호가 사무실 복도에서 차분히 전화 통화를 하는 모습"
     }
-  ]
+  ],
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T4USBJ9X8UGYxwCziuMrgoc0v0ScGwqcK77g-PHCpjAWYQXxzPvkerg-FR3iQ7fJobDGhzuHuq_u6u0ldhOZNvjoQG-dZW-X3FtnX7l_vw_cwrSVndpqMagrFQVuFHr8E_7tI5PhOmNGhzvHF_9XaDq_ZnTanGG1LT_-vXJJT1_WngwR7HY",
+    "https://lh3.googleusercontent.com/gg/AATV_T69t7ETRCAYmXHKg8hhEMQ48paabliUXXXY4EwSilQ8nC8bJSF5SquDIn-AWhEivS2JnxKn4-onYyfuFq46uiWZ8KB6C1hVQGCnmcEUXV43gNb4wURvjESOP78AWM2D0CAT9aIaHLBqEFS5wLyx-NVGw-my8UtOvkwuPgVmM0Acl7zPgS0",
+    "https://lh3.googleusercontent.com/gg/AATV_T51AqMX3dVkIY9Z13PKdYoi3CXvoK7u0BA4gz4eC4HjsOKEE2P2xVAia7_X7azxvsACzfyDbp9Cv0CEJUWwhwXpvxkdNfqWGEFbvXsN_M9VC8FNcBW5RX7B8-PAd0AijUQgwFI9xILbTdk0fntG2c0exDnjGzQhaXIhXlbeWDBXMbGSCHc"
+  ],
+  "gemini_share": "https://share.gemini.google/OPJBiBnpH2hB"
 }

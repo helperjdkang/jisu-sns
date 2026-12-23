@@ -45,5 +45,11 @@
       "narration": "내 보험에 납입면제가 있는지 궁금하다면 전화로 물어보세요.",
       "image_prompt": "민지가 공원 벤치에서 웃으며 전화 통화를 하는 모습"
     }
-  ]
+  ],
+  "images": [
+    "https://lh3.googleusercontent.com/gg/AATV_T6jYGCAEWgeYhaZIU9mSBpikiCBi2t2_Z-GviTCrb-2U0_eykeCRkUsOEQ9LEIzSNRBtGSelc0BnfGpLfJuM5zDgYMqgpvuGtSuFvyVl6N2XE3i7GGALfdlPUDuw3VMRRenUQMsarFammoHQfVCF05WEXViHH_-4uq2CsnFLnjIqNYpim14",
+    "https://lh3.googleusercontent.com/gg/AATV_T6uDrF7uMmlPI4USUE5mRvo8rhSw62UvIOCNXxZHmiF18ci62RE2zlPzto5QIRXflvR3grIPZyZAYzrOplAB6mxWRUROkRxUNezi854mxf--GM9cdCASj4_pwkk-kmfmeQGCB0LGnGxm8rB9tnDnnI4McKkfyU_h1RYwa5VVH2Nuuh3MP4",
+    "https://lh3.googleusercontent.com/gg/AATV_T56rJIfGRIrcFIKBNyYAEQQJI8r2Y-kKla5GFHfcFDM032jaIggPqch-hTQc7trB7RICk6RLZssB_0WjoMuGiPcILDbv1bXjSR6DOcfWNh9TrDb1CtzrcL9LJOGi9E1zJFzuEo7ctucr13UabYeGsT-z94lhfCOiFhnwCVqxDLctZV7dSaG"
+  ],
+  "gemini_share": "https://share.gemini.google/OPJBiBnpH2hB"
 }
