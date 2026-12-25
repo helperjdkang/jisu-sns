@@ -1,4 +1,5 @@
 name: unsejd fortune video
+# Channels come from brands/unsejd.json. Threads only for now: add "instagram" there once UNSEJD_IG_TOKEN is saved.
 on:
   schedule:
     # Evening for the fortune account (KST); GitHub may run schedules late, so try several times.

@@ -5,7 +5,7 @@
   "assets_dir": "assets/unsejd",
   "published_dir": "content/unsejd/published",
   "video_name": "unsejd-{date}.mp4",
-  "channels": ["instagram", "threads"],
+  "channels": ["threads"],
   "instagram_api": "instagram_login",
   "instagram_token_env": "UNSEJD_IG_TOKEN",
   "threads_token_env": "UNSEJD_THREADS_TOKEN",

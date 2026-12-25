@@ -266,6 +266,8 @@ def dry_run():
     if BRAND['instagram_api'] == 'instagram_login':
         for env, url, fields in ((BRAND['instagram_token_env'], f'{IG_GRAPH}/me', 'user_id,username'),
                                  (BRAND['threads_token_env'], f'{THREADS}/me', 'username')):
+            if 'instagram' not in BRAND['channels'] and env == BRAND['instagram_token_env']:
+                print(env, ': skipped, Instagram is not in channels'); continue
             try:
                 print(env, ':', call('GET', url, {'fields': fields, 'access_token': os.environ.get(env, '')}).get('username'))
             except ApiError as e:
