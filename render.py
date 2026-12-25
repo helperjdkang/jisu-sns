@@ -50,6 +50,10 @@ def scene_image(i):
     return atlas.crop((x*w//cols, y*h//rows, (x+1)*w//cols, (y+1)*h//rows))
 
 def card(i, heading, title, narration):
+    if BRAND.get('style') == 'fortune':
+        import fortune_cards
+        fortune_cards.draw(CONTENT['scenes'][i]).save(OUT/f'card-{i}.png')
+        return
     from PIL import ImageFilter, ImageEnhance
     src = scene_image(i)
     # blurred fill behind, sharp full-width panel on top so nothing is cropped sideways

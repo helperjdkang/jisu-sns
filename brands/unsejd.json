@@ -1,0 +1,23 @@
+{
+  "key": "unsejd",
+  "style": "fortune",
+  "queue_dir": "content/unsejd/queue",
+  "assets_dir": "assets/unsejd",
+  "published_dir": "content/unsejd/published",
+  "video_name": "unsejd-{date}.mp4",
+  "channels": ["instagram", "threads"],
+  "instagram_api": "instagram_login",
+  "instagram_token_env": "UNSEJD_IG_TOKEN",
+  "threads_token_env": "UNSEJD_THREADS_TOKEN",
+  "instagram_id": "",
+  "name": "운세JD",
+  "badge": "JD",
+  "phone": "",
+  "kakao": "",
+  "address": "",
+  "header_note": "재미로 보는 운세",
+  "default_summary": "태어난 해별로 따로 풀어 쓴 2027년 운세예요. 재미와 생활 참고용으로 읽어 주세요.",
+  "default_hashtags": "#2027년운세 #신년운세 #띠별운세 #무료운세 #운세",
+  "notice": [],
+  "require_review_no": false
+}

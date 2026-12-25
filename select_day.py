@@ -17,12 +17,12 @@ if src.exists():
     if BRAND.get('require_review_no') and not d.get('review_no'):
         print(f'{date}: no review_no (보험 광고 심의필 번호) yet, not using this day', file=sys.stderr)
         d = None
-    if not BRAND.get('phone'):
+    if not BRAND.get('phone') and BRAND.get('style') != 'fortune':
         print(f"brands/{BRAND['key']}.json has no phone number, not posting", file=sys.stderr)
         d = None
 if src.exists() and d:
     panels = Path(BRAND['assets_dir']) / date
-    if not (panels / 'p5.jpg').exists():
+    if BRAND.get('style') != 'fortune' and not (panels / 'p5.jpg').exists():
         sys.exit(f'panels missing for {date}; run "Fetch Gemini panels" first')
     d['panels_dir'] = str(panels)
     d['brand'] = BRAND['key']

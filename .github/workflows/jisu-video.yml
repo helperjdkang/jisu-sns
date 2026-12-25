@@ -102,7 +102,7 @@ jobs:
           cp output/jisu-sample.mp4 "site/v/${{ steps.day.outputs.date }}.mp4"
           echo "jisu-sns media" > site/index.html
           # Pages is replaced as a whole on each deploy: keep today's video of the other account live too
-          for f in "${{ steps.day.outputs.date }}.mp4" "bohumjd-${{ steps.day.outputs.date }}.mp4"; do
+          for f in "${{ steps.day.outputs.date }}.mp4" "bohumjd-${{ steps.day.outputs.date }}.mp4" "unsejd-${{ steps.day.outputs.date }}.mp4"; do
             [ -f "site/v/$f" ] || curl -sfL -o "site/v/$f" "https://helperjdkang.github.io/jisu-sns/v/$f" || rm -f "site/v/$f"
           done
       - uses: actions/upload-pages-artifact@v3

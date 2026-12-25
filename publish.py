@@ -24,6 +24,7 @@ IG_ID = BRAND.get('instagram_id')
 KAKAO = BRAND.get('kakao')
 PHONE = BRAND.get('phone')
 ADDRESS = BRAND.get('address')
+FORTUNE = BRAND.get('style') == 'fortune'   # no phone or consultation lines
 CONTENT = json.loads(Path('content/current.json').read_text())
 VIDEO = Path(os.environ.get('VIDEO_PATH', 'output/jisu-sample.mp4'))
 REPORT = {'batch_id': CONTENT.get('batch_id'), 'results': {}}
@@ -66,6 +67,10 @@ def page_token():
 def caption():
     if CONTENT.get('caption'):
         return CONTENT['caption']
+    if FORTUNE:
+        return (f"{CONTENT['title']}\n\n{CONTENT.get('summary', BRAND['default_summary'])}\n\n"
+                f"🔮 무료 운세는 프로필 링크 unsejd.com 에서\n\n"
+                f"{CONTENT.get('hashtags') or BRAND['default_hashtags']}")
     tags = CONTENT.get('hashtags') or BRAND['default_hashtags']
     if BRAND['key'] == 'jisu':
         return (f"{CONTENT['title']}\n\n"
@@ -78,7 +83,16 @@ def caption():
             f"📞 보험 관련 상담 {PHONE}\n\n{notice}\n{review}\n\n{tags}").replace('\n\n\n', '\n\n')
 
 
+def threads_caption():
+    # Threads: links work in the reply, and only one topic tag is used per post
+    if FORTUNE:
+        return CONTENT.get('threads_caption') or f"{CONTENT['title']}\n\n{CONTENT['summary']}"
+    return caption()
+
+
 def link_comment():
+    if FORTUNE:
+        return f"🔮 자세히 보기: {CONTENT['detail_url']}"
     lines = []
     if CONTENT.get('detail_url'):
         lines.append(f"📌 자세히 보기: {CONTENT['detail_url']}")
@@ -229,7 +243,7 @@ def temp_public_url(path):
 def post_threads(video_url):
     tok = os.environ[BRAND['threads_token_env']]
     uid = call('GET', f'{THREADS}/me', {'fields': 'id', 'access_token': tok})['id']
-    text = caption()[:500]
+    text = threads_caption()[:500]
     cid = call('POST', f'{THREADS}/{uid}/threads', {'media_type': 'VIDEO', 'video_url': video_url,
                'text': text, 'access_token': tok})['id']
 
@@ -256,7 +270,8 @@ def dry_run():
                 print(env, ':', call('GET', url, {'fields': fields, 'access_token': os.environ.get(env, '')}).get('username'))
             except ApiError as e:
                 print(env, ': FAIL', e)
-        print('Review no     :', CONTENT.get('review_no') or 'MISSING (will not publish)')
+        if BRAND.get('require_review_no'):
+            print('Review no     :', CONTENT.get('review_no') or 'MISSING (will not publish)')
         print('--- caption ---\n' + caption() + '\n--- first comment ---\n' + link_comment())
         return
     tok = page_token()
@@ -282,7 +297,7 @@ def main():
     only = [c for c in (os.environ.get('PUBLISH_ONLY') or a.only).split(',') if c in BRAND['channels']]
     if BRAND.get('require_review_no') and not CONTENT.get('review_no'):
         sys.exit('not publishing: review_no (보험 광고 심의필 번호) is missing in this day\'s content')
-    if not PHONE:
+    if not PHONE and not FORTUNE:
         sys.exit(f"not publishing: phone is empty in brands/{BRAND['key']}.json")
     if BRAND['instagram_api'] == 'instagram_login':
         fns = (('instagram', post_instagram_login),)

@@ -1,0 +1,45 @@
+name: unsejd morning Threads text
+on:
+  schedule:
+    # Morning text post (KST); GitHub may run schedules late, so try several times.
+    - cron: '7 22 * * *'    # 07:07 KST
+    - cron: '37 22 * * *'   # 07:37 KST
+    - cron: '7 23 * * *'    # 08:07 KST
+    - cron: '37 23 * * *'   # 08:37 KST
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Queue date (YYYY-MM-DD, KST). Empty = today'
+        default: ''
+env:
+  BRAND: unsejd
+permissions:
+  contents: write
+concurrency:
+  group: unsejd-threads-text
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}   # latest commit, so a report pushed by an earlier run is seen
+      - name: Post
+        run: |
+          h=$(TZ=Asia/Seoul date +%-H)
+          # A late schedule still posts until 17:59 KST, before the evening video
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$h" -lt 7 ] || [ "$h" -gt 17 ]; }; then echo "outside posting hours ($h h KST)"; exit 0; fi
+          python3 publish_text.py
+        env:
+          QUEUE_DATE: ${{ inputs.date }}
+          UNSEJD_THREADS_TOKEN: ${{ secrets.UNSEJD_THREADS_TOKEN }}
+      - name: Record result
+        if: always()
+        run: |
+          git config user.name "jisu-sns bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add content/unsejd/published-text
+          git checkout -- content/current.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "unsejd text post report" && git pull --rebase && git push)
