@@ -1,13 +1,11 @@
 name: bohumjd insurance video
 on:
   schedule:
-    # Lunchtime for the insurance account (KST); GitHub may run schedules late, so try several times.
-    - cron: '7 3 * * *'    # 12:07 KST
-    - cron: '23 3 * * *'   # 12:23 KST
-    - cron: '41 3 * * *'   # 12:41 KST
-    - cron: '7 4 * * *'    # 13:07 KST
-    - cron: '23 4 * * *'   # 13:23 KST
-    - cron: '41 4 * * *'   # 13:41 KST
+    # GitHub posts by itself every day, even when no Claude session runs. Its schedules start
+    # 6-10 hours late or are dropped (12/18-12/30), so try every hour. Runs before 12:00 KST never
+    # post; the first run after noon posts and the rest see today's report and stop at once.
+    - cron: '41 20-23 * * *'   # 05-08 KST
+    - cron: '41 0-11 * * *'    # 09-20 KST
   workflow_dispatch:
     inputs:
       date:
@@ -29,8 +27,11 @@ permissions:
   contents: write
   pages: write
   id-token: write
+# Both accounts share this group: each run replaces the whole Pages site that Meta downloads the
+# video from, so they must never overlap. queue: max keeps waiting runs instead of cancelling them.
 concurrency:
-  group: bohumjd-video-production
+  group: sns-daily-post
+  queue: max
   cancel-in-progress: false
 jobs:
   render:
@@ -76,6 +77,7 @@ jobs:
           cache-dependency-path: .github/workflows/jisu-video.yml
       - name: Install system packages
         if: steps.flags.outputs.work == 'true'
+        timeout-minutes: 8   # hung for 30+ minutes on 12/25 and 12/26; fail and let the next run retry
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg fonts-noto-cjk
@@ -199,4 +201,8 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add content/bohumjd/published
           git checkout -- content/current.json 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "bohumjd publish report ${{ needs.render.outputs.date }}" && git pull --rebase && git push)
+          git diff --cached --quiet && exit 0
+          git commit -m "bohumjd publish report ${{ needs.render.outputs.date }}"
+          # This report is what stops a second post, so do not give up on the first push conflict
+          for i in 1 2 3 4 5 6; do git pull --rebase && git push && exit 0; sleep $((i * 5)); done
+          exit 1

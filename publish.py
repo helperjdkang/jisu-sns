@@ -99,6 +99,22 @@ def wait_until(check, what, tries=40, delay=15):
     raise ApiError(f'{what} processing timed out')
 
 
+def with_comment(out, comment):
+    """The post is already live: a failed comment is noted, never reported as a failed post
+    (a retry of that channel would post the video twice)."""
+    try:
+        comment()
+    except Exception as e:
+        out['comment_error'] = str(e)
+    return out
+
+
+def save_report():
+    """Written after every channel, so a run that dies midway still records what went out."""
+    Path('output').mkdir(exist_ok=True)
+    Path('output/publish-report.json').write_text(json.dumps(REPORT, ensure_ascii=False, indent=2))
+
+
 def post_facebook(tok):
     size = VIDEO.stat().st_size
     step = 'start'
@@ -121,8 +137,8 @@ def post_facebook(tok):
         return 'done' if st.get('video_status') == 'ready' else 'wait'
     wait_until(ready, 'Facebook video')
     info = call('GET', f'{GRAPH}/{vid}', {'fields': 'permalink_url,source', 'access_token': tok})
-    call('POST', f'{GRAPH}/{vid}/comments', {'message': link_comment(), 'access_token': tok})
-    return {'id': vid, 'url': 'https://www.facebook.com' + info.get('permalink_url', ''), 'source': info.get('source')}
+    out = {'id': vid, 'url': 'https://www.facebook.com' + info.get('permalink_url', ''), 'source': info.get('source')}
+    return with_comment(out, lambda: call('POST', f'{GRAPH}/{vid}/comments', {'message': link_comment(), 'access_token': tok}))
 
 
 def post_instagram_login():
@@ -185,8 +201,8 @@ def post_instagram(tok):
     wait_until(ready, 'Instagram reel')
     mid = call('POST', f'{GRAPH}/{IG_ID}/media_publish', {'creation_id': cid, 'access_token': tok})['id']
     link = call('GET', f'{GRAPH}/{mid}', {'fields': 'permalink', 'access_token': tok}).get('permalink')
-    call('POST', f'{GRAPH}/{mid}/comments', {'message': link_comment(), 'access_token': tok})
-    return {'id': mid, 'url': link}
+    return with_comment({'id': mid, 'url': link},
+                        lambda: call('POST', f'{GRAPH}/{mid}/comments', {'message': link_comment(), 'access_token': tok}))
 
 
 def _multipart(fields, file_field, path):
@@ -240,12 +256,15 @@ def post_threads(video_url):
         return 'done' if r.get('status') == 'FINISHED' else 'wait'
     wait_until(ready, 'Threads video', delay=10)
     pid = call('POST', f'{THREADS}/{uid}/threads_publish', {'creation_id': cid, 'access_token': tok})['id']
-    rid = call('POST', f'{THREADS}/{uid}/threads', {'media_type': 'TEXT', 'text': link_comment(),
-               'reply_to_id': pid, 'access_token': tok})['id']
-    time.sleep(5)
-    call('POST', f'{THREADS}/{uid}/threads_publish', {'creation_id': rid, 'access_token': tok})
-    link = call('GET', f'{THREADS}/{pid}', {'fields': 'permalink', 'access_token': tok}).get('permalink')
-    return {'id': pid, 'url': link}
+
+    def reply():
+        rid = call('POST', f'{THREADS}/{uid}/threads', {'media_type': 'TEXT', 'text': link_comment(),
+                   'reply_to_id': pid, 'access_token': tok})['id']
+        time.sleep(5)
+        call('POST', f'{THREADS}/{uid}/threads_publish', {'creation_id': rid, 'access_token': tok})
+    out = with_comment({'id': pid}, reply)
+    out['url'] = call('GET', f'{THREADS}/{pid}', {'fields': 'permalink', 'access_token': tok}).get('permalink')
+    return out
 
 
 def dry_run():
@@ -299,6 +318,7 @@ def main():
         except Exception as e:
             REPORT['results'][name] = {'error': str(e)}
             print(f'FAIL {name}: {e}')
+        save_report()
     if 'threads' in only:
         try:
             url = os.environ.get('THREADS_VIDEO_URL', '').strip()
@@ -310,8 +330,7 @@ def main():
         except Exception as e:
             REPORT['results']['threads'] = {'error': str(e)}
             print(f'FAIL threads: {e}')
-    Path('output').mkdir(exist_ok=True)
-    Path('output/publish-report.json').write_text(json.dumps(REPORT, ensure_ascii=False, indent=2))
+    save_report()
     if REPORT['results'] and all('error' in v for v in REPORT['results'].values()):
         sys.exit(1)
 
